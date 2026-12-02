@@ -237,7 +237,7 @@ Screenshots hängen in App Store Connect an der jeweiligen Lokalisierung: Der de
 - [x] Drei Verbrauchsartikel angelegt
 - [x] Support- und Datenschutzseite online
 - [x] Build-Nummer höher als beim letzten Upload
-- [x] Archiv erstellt, validiert und hochgeladen
+- [x] Archiv erstellt (`./scripts/archive.sh`), im Organizer validiert und hochgeladen
 
 ## Einreichen
 

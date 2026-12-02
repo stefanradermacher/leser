@@ -28,6 +28,10 @@ Die Versionsnummer (z. B. 1.0) steht im Projekt unter „Version“ (`MARKETING_
 
 **Vor jedem Upload in den App Store einmal `./scripts/bump-build.sh` ausführen und mitcommitten** — App Store Connect verlangt für jeden Upload eine höhere Nummer als für den vorigen. Die eingereichten Stände tragen Tags wie `v1.0-build26`.
 
+Das Archiv für den App Store baut `./scripts/archive.sh`: Es lässt erst die Tests laufen, legt das Archiv dort ab, wo der Organizer von Xcode es zeigt („Leser 1.1.2 (90)“), und prüft Version, Architekturen, Team und Berechtigungen. Hochgeladen wird im Organizer.
+
+Gebaute Kopien von Leser (aus `build.sh`, `test.sh` und dem Archiv) meldet das jeweilige Skript bei macOS wieder ab. Sonst stünden sie neben der installierten App in „Öffnen mit“ und könnten PDFs übernehmen.
+
 Nachträglich lässt sich die Nummer nicht setzen: `CFBundleVersion` wird beim Verarbeiten der `Info.plist` eingesetzt, und ein Skript, das die fertige Plist im Produkt ändert, wird von Xcode danach wieder überschrieben.
 
 Das App-Icon und das Dokumentsymbol werden von `scripts/make_icon.swift` gezeichnet: das App-Icon in den Asset-Katalog, das Dokumentsymbol nach `Resources/PDFDocument.icns`. Nach Änderungen an der Zeichnung im Projektordner `swift scripts/make_icon.swift` ausführen. Das Dokumentsymbol zeigt macOS nur, wenn Leser die Standard-App für PDFs ist, und auch dann meist nur dort, wo es keine Seitenvorschau gibt.
