@@ -2,6 +2,8 @@
 
 Vorbereitete Texte und Angaben für den Eintrag in App Store Connect. Zeichenzahlen sind Apples Obergrenzen.
 
+**Stand 15.12.2026:** Schlüsselwörter, Beschreibungseinleitungen und Screenshot-Reihenfolge sind für das nächste Update überarbeitet und noch nicht in App Store Connect eingetragen.
+
 ## Grunddaten
 
 | Feld | Wert |
@@ -27,7 +29,9 @@ Leser zeigt PDFs, schnell und ohne Ballast: Gliederung, Lesezeichen, Suche, gete
 
 ## Beschreibung (4000)
 
-Leser ist ein PDF-Betrachter für den Mac, gemacht zum Lesen: aufgeräumt, schnell und ohne Ablenkung. Keine Anmeldung, keine Werbung.
+Leser ist ein kostenloser, quelloffener PDF-Betrachter für macOS, der auf das Lesen und Navigieren in umfangreichen Dokumenten ausgelegt ist. Behalte zwei Seiten oder Dokumente gleichzeitig im Blick, folge Verweisen, ohne deine Lesestelle zu verlieren, und setze das Lesen dort fort, wo du aufgehört hast. Ideal für Handbücher, wissenschaftliche Texte, technische Dokumentationen und Nachschlagewerke.
+
+Alle Funktionen sind kostenlos verfügbar. Keine Abonnements, keine Werbung, keine gesperrten Funktionen. Optionale In-App-Käufe sind ausschließlich freiwillige Trinkgelder zur Unterstützung der Entwicklung.
 
 Lesen und navigieren
 • Gliederung und Seitenminiaturen in der Seitenleiste, beides mit einem Klick umschaltbar
@@ -62,13 +66,12 @@ Ehrlich und offen
 • Kostenlos und quelloffen unter der Apache-Lizenz 2.0
 • Keine Werbung, kein Tracking, keine Analyse
 • Leser baut selbst keine Verbindung ins Internet auf; nur das freiwillige Trinkgeld läuft über den App Store. Deine Dokumente und Einstellungen bleiben auf deinem Mac
-• Wer mag, kann die Entwicklung mit einem freiwilligen Trinkgeld unterstützen. Es schaltet nichts frei, Leser bleibt vollständig kostenlos.
 
 ## Schlüsselwörter (100, mit Komma, ohne Leerzeichen)
 
 Wörter aus dem Namen („PDF“, „Betrachter“) zählen bei der Suche schon mit und stehen deshalb nicht noch einmal hier.
 
-Reader,Viewer,lesen,Dokument,Gliederung,Lesezeichen,Suche,Vorschau,werbefrei,Datenschutz
+Reader,Viewer,Dokument,Gliederung,Lesezeichen,Suche,Seitennavigation,Referenzen,LaTeX,Studium
 
 ## Neue Funktionen (4000)
 
@@ -97,7 +100,9 @@ Leser shows PDFs, fast and without clutter: outline, bookmarks, search, split vi
 
 **Beschreibung (4000):**
 
-Leser is a PDF viewer for the Mac, made for reading: tidy, fast and free of distractions. No sign-in, no ads.
+Leser is a free, open-source PDF reader for Mac, designed for reading and navigating complex documents. Keep two pages or documents in view, follow references without losing your place, and return to exactly where you left off. Ideal for manuals, academic papers, technical documentation and reference books.
+
+All features are available for free. No subscriptions, no ads, no locked features. Optional in-app purchases are simply voluntary tips to support development.
 
 Reading and navigating
 • Outline and page thumbnails in the sidebar, switched with a single click
@@ -132,11 +137,10 @@ Honest and open
 • Free and open source under the Apache License 2.0
 • No ads, no tracking, no analytics
 • Leser itself never connects to the internet; only the voluntary tip goes through the App Store. Your documents and settings stay on your Mac
-• If you like, you can support the development with a voluntary tip. It unlocks nothing; Leser stays completely free.
 
 **Schlüsselwörter (100):**
 
-PDF,viewer,reader,document,outline,bookmarks,search,split view,preview,ad-free,privacy,simple
+viewer,document,outline,bookmarks,search,split view,reference,latex,research,manual,preview
 
 **Neue Funktionen (4000):**
 
@@ -200,6 +204,8 @@ Since version 1.1.1, Leser has `com.apple.security.files.user-selected.read-writ
 Any PDF is suitable for testing; the source code contains `docs/Leser-Manual.pdf`, which has an outline and twelve pages. It is also the document shown in the English screenshots.
 
 ## Screenshots
+
+Reihenfolge in App Store Connect ab dem nächsten Update, die geteilte Ansicht zuerst: `4-geteilt`, `1-dokument`, `3-vorschau`, `2-suche`, `5-miniaturen` (englisch entsprechend). Die Dateinamen bleiben.
 
 In `docs/screenshots/`, 2880 × 1800 Pixel:
 
