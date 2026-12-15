@@ -231,3 +231,7 @@ Die Änderung selbst bestätigt macOS mit einer eigenen Rückfrage. Lässt macOS
 - `TabBarKeeper.swift`: blendet die Tableiste bei nur einem Dokument ein oder aus
 - `ToolbarSegments.swift`: Knopfgruppen der Symbolleiste (AppKit-Segmente mit Menüs, wie in Vorschau)
 - `WindowFrameKeeper.swift`: merkt sich Größe und Position des Fensters und versetzt neue Fenster
+
+## Vorschaubild für GitHub
+
+`./scripts/make_social_preview.sh` erzeugt `docs/social-preview.png` (1280 × 640 Pixel) aus dem App-Symbol, dem Namen, dem Claim, dem Monogramm und einem englischen Screenshot. Nötig sind `rsvg-convert` und ImageMagick (`brew install librsvg imagemagick`). Hochgeladen wird das Bild von Hand unter Settings → General → Social preview des Repositories. Ändern sich Claim oder Screenshot, die Werte oben im Skript anpassen, neu erzeugen und neu hochladen.
