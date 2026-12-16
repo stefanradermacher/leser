@@ -419,6 +419,11 @@ final class ReaderState {
             OtherDocuments.shared.follow(title: title, page: page,
                                      folder: model?.location?.deletingLastPathComponent(), from: self)
         }
+        model.pdfView.canShowSource = { [weak model] in SourceJump.isAvailable(for: model?.location) }
+        model.pdfView.onShowSource = { [weak model] page, place in
+            guard let model, let pdf = model.location else { return }
+            SourceJump.shared.show(page: page, place: place, of: pdf, in: model.pdfView.window)
+        }
         model.pdfView.onAddBookmark = { [weak self, weak model] page, point in
             self?.bookmarkDraft = model?.bookmarkDraft(page: page, point: point)
         }

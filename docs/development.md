@@ -167,7 +167,7 @@ Dieselben Trinkgelder gibt es in einem eigenen kleinen Fenster über **Hilfe →
 
 ## Einstellungen
 
-Die Einstellungen (**Leser → Einstellungen …**, ⌘,) sind in drei Tabs geteilt.
+Die Einstellungen (**Leser → Einstellungen …**, ⌘,) sind in vier Tabs geteilt.
 
 **Allgemein**
 
@@ -190,6 +190,11 @@ Die Einstellungen (**Leser → Einstellungen …**, ⌘,) sind in drei Tabs gete
 
 - **Dokumente öffnen:** in einem neuen Tab (Standard) oder in der zweiten Ansicht, für Verweise und Links in andere Dokumente
 - **Zugeordnete Dokumente:** jeder Titel mit seiner Datei; der volle Pfad erscheint, wenn der Mauszeiger auf dem Dateinamen ruht. Die Lupe zeigt die Datei im Finder, das Menü daneben ordnet eine andere Datei zu oder entfernt die Zuordnung.
+
+**LaTeX**
+
+- **Quelltext öffnen in:** der Editor für den Sprung vom PDF in den Quelltext (⇧⌘-Klick oder „Quelltext anzeigen“ im Kontextmenü); Standard ist der erste installierte aus der Liste. „Anderer Editor“ nimmt eine eigene Adresse mit `{datei}` und `{zeile}` (auch `{file}` und `{line}`).
+- **Ordner mit Zugriff:** die Ordner, in denen Leser SyncTeX-Dateien lesen darf. Die Sandbox zeigt Leser, dass neben dem PDF eine `.synctex.gz` liegt, erlaubt das Lesen aber erst nach der Wahl des Ordners.
 
 ### Nachfrage nach der Standard-App
 

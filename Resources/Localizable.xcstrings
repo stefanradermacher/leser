@@ -144,6 +144,17 @@
         }
       }
     },
+    "Adresse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address"
+          }
+        }
+      }
+    },
     "Allgemein": {
       "extractionState": "manual",
       "localizations": {
@@ -217,6 +228,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Assign Another File…"
+          }
+        }
+      }
+    },
+    "Anderer Editor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other Editor"
           }
         }
       }
@@ -474,6 +496,17 @@
         }
       }
     },
+    "Die Adresse, mit der dein Editor eine Datei öffnet. Leser setzt für {datei} den Pfad der Datei ein und für {zeile} die Zeile.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The address your editor opens a file with. Leser replaces {file} with the path of the file and {line} with the line."
+          }
+        }
+      }
+    },
     "Die Datei für „%@“ fehlt oder kann nicht gelesen werden.": {
       "extractionState": "manual",
       "localizations": {
@@ -517,6 +550,17 @@
         }
       }
     },
+    "Die Quelldatei „%@“ wurde nicht gefunden.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The source file “%@” was not found."
+          }
+        }
+      }
+    },
     "Die zugeordnete Datei fehlt oder ist kein lesbares PDF-Dokument. In den Einstellungen unter „Verweise“ kannst du ihr eine andere Datei zuordnen.": {
       "extractionState": "manual",
       "localizations": {
@@ -524,6 +568,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "The assigned file is missing or not a readable PDF document. You can assign another file in Settings under “References”."
+          }
+        }
+      }
+    },
+    "Dieser Editor ist auf diesem Mac nicht installiert.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This editor is not installed on this Mac."
           }
         }
       }
@@ -715,6 +770,17 @@
         }
       }
     },
+    "Ein Klick mit ⇧⌘ in ein PDF, das mit LaTeX entstanden ist, öffnet die Stelle im Quelltext. Das Dokument muss dafür mit der Option „-synctex=1“ übersetzt sein.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A ⇧⌘-click in a PDF made with LaTeX opens that place in the source. The document has to be typeset with the option “-synctex=1” for this."
+          }
+        }
+      }
+    },
     "Ein PDF-Betrachter für macOS, gemacht zum Lesen.\nAufgeräumt, schnell und ohne Ablenkung.": {
       "extractionState": "manual",
       "localizations": {
@@ -755,6 +821,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Single Page"
+          }
+        }
+      }
+    },
+    "Entfernen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
           }
         }
       }
@@ -1084,6 +1161,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yes"
+          }
+        }
+      }
+    },
+    "Kein Editor für den Quelltext gefunden.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No editor found for the source."
+          }
+        }
+      }
+    },
+    "Kein Programm auf diesem Mac öffnet diese Adresse.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No app on this Mac opens this address."
           }
         }
       }
@@ -1483,6 +1582,17 @@
         }
       }
     },
+    "Noch keine Ordner": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No folders yet"
+          }
+        }
+      }
+    },
     "Nur Apple-Frameworks, keine Fremdkomponenten.": {
       "extractionState": "manual",
       "localizations": {
@@ -1523,6 +1633,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open source (Apache 2.0)"
+          }
+        }
+      }
+    },
+    "Ordner mit Zugriff": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folders with Access"
           }
         }
       }
@@ -1633,6 +1754,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Source code on GitHub"
+          }
+        }
+      }
+    },
+    "Quelltext anzeigen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Source"
+          }
+        }
+      }
+    },
+    "Quelltext öffnen in": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open source in"
           }
         }
       }
@@ -1879,6 +2022,17 @@
         }
       }
     },
+    "Sie wurde seit dem letzten Übersetzen verschoben oder umbenannt. Übersetze das Dokument noch einmal, dann stimmen die Angaben wieder.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It has been moved or renamed since the document was last typeset. Typeset the document again to bring the references up to date."
+          }
+        }
+      }
+    },
     "Standard-App für PDF-Dokumente": {
       "extractionState": "manual",
       "localizations": {
@@ -2029,6 +2183,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "To make Leser the default, the app has to be in the Applications folder."
+          }
+        }
+      }
+    },
+    "Um den Quelltext zu finden, braucht Leser einmal Zugriff auf den Ordner mit „%@“. Wählst du einen Ordner darüber, gilt das für alle Projekte darin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To find the source, Leser needs access to the folder containing “%@” once. If you choose a folder above it, this covers all projects inside."
           }
         }
       }
@@ -2231,6 +2396,28 @@
         }
       }
     },
+    "Wähle den Ordner, in dem auch das PDF-Dokument liegt, oder einen darüber.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the folder that contains the PDF document, or one above it."
+          }
+        }
+      }
+    },
+    "Wähle in den Einstellungen unter „LaTeX“, welcher Editor den Quelltext öffnen soll.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose which editor opens the source in Settings under “LaTeX”."
+          }
+        }
+      }
+    },
     "Zoom": {
       "extractionState": "manual",
       "localizations": {
@@ -2260,6 +2447,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Assigned documents"
+          }
+        }
+      }
+    },
+    "Zugriff erlauben": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Access"
           }
         }
       }
@@ -2308,6 +2506,17 @@
         }
       }
     },
+    "editor://open?file={datei}&line={zeile}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "editor://open?file={file}&line={line}"
+          }
+        }
+      }
+    },
     "von %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -2352,6 +2561,17 @@
         }
       }
     },
+    "Übersetze das Dokument noch einmal mit der Option „-synctex=1“.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typeset the document again with the option “-synctex=1”."
+          }
+        }
+      }
+    },
     "„%@“ hat keine Seite %lld.": {
       "extractionState": "manual",
       "localizations": {
@@ -2359,6 +2579,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” has no page %lld."
+          }
+        }
+      }
+    },
+    "„%@“ ist keine lesbare SyncTeX-Datei.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is not a readable SyncTeX file."
           }
         }
       }
@@ -2374,6 +2605,17 @@
         }
       }
     },
+    "„%@“ konnte nicht gelesen werden.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” could not be read."
+          }
+        }
+      }
+    },
     "„%@“ konnte nicht geöffnet werden.": {
       "extractionState": "manual",
       "localizations": {
@@ -2381,6 +2623,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” could not be opened."
+          }
+        }
+      }
+    },
+    "„%@“ liegt nicht in diesem Ordner.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is not in this folder."
           }
         }
       }

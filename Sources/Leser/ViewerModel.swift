@@ -824,6 +824,18 @@ final class ReaderPDFView: PDFView {
     /// Called to follow a reference into another document (its title, or the name of the file a
     /// link leads to, and the page).
     var onOpenDocument: ((String, OtherDocuments.Page) -> Void)?
+    /// Whether the source of the document can be shown, as it was made with LaTeX and SyncTeX.
+    var canShowSource: (() -> Bool)?
+    /// Called to show the source of a place (page index, point from the page's top left corner).
+    var onShowSource: ((Int, CGPoint) -> Void)?
+
+    /// Shows the source of what is at a point of the view.
+    private func showSource(at location: NSPoint) {
+        guard let document, let page = page(for: location, nearest: true) else { return }
+        // TeX counts from the corner of the sheet, whatever part of it is shown.
+        let point = convert(location, to: page), sheet = page.bounds(for: .mediaBox)
+        onShowSource?(document.index(for: page), CGPoint(x: point.x - sheet.minX, y: sheet.maxY - point.y))
+    }
 
     /// A link into another file at a point of the view: the annotation, the name of the file
     /// and the index of the page. Read from the PDF itself: PDFKit resolves the file against
@@ -921,6 +933,13 @@ final class ReaderPDFView: PDFView {
             window?.makeFirstResponder(self)
             if pan(from: event, dragged: .leftMouseDragged, up: .leftMouseUp) { movedWithSpace = true }
             updateCursor()
+            return
+        }
+        // As in other programs that know SyncTeX.
+        if event.modifierFlags.intersection([.command, .shift, .option, .control]) == [.command, .shift],
+           canShowSource?() == true {
+            window?.makeFirstResponder(self)
+            showSource(at: location)
             return
         }
         if tool == .area {
@@ -1083,6 +1102,11 @@ final class ReaderPDFView: PDFView {
         menu.addItem(ActionMenuItem(String(localized: "Lesezeichen hinzufügen …")) { [weak self] in
             self?.onAddBookmark?(index, point)
         })
+        if canShowSource?() == true {
+            menu.addItem(ActionMenuItem(String(localized: "Quelltext anzeigen")) { [weak self] in
+                self?.showSource(at: location)
+            })
+        }
         return menu
     }
 

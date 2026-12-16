@@ -2,6 +2,12 @@
 
 Was sich in Leser von Version zu Version geändert hat. English version: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## Unveröffentlicht
+
+### Neu
+
+**Vom PDF zum LaTeX-Quelltext.** Ein Klick mit ⇧⌘ oder „Quelltext anzeigen“ im Kontextmenü öffnet die Stelle im Quelltext, in der richtigen Datei und Zeile. Dafür muss das Dokument mit SyncTeX übersetzt sein (Option „-synctex=1“). Den Editor wählst du in den Einstellungen unter „LaTeX“: Visual Studio Code, PhpStorm, TextMate, BBEdit oder jeden anderen, der Dateien über eine Adresse öffnet.
+
 ## 1.1.2 – 26. Oktober 2026
 
 ### Verbessert

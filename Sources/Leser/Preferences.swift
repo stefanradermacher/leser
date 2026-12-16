@@ -237,13 +237,15 @@ struct SettingsView: View {
                 .tabItem { Label("Darstellung", systemImage: "doc.richtext") }
             ReferenceSettings()
                 .tabItem { Label("Verweise", systemImage: "link") }
+            SourceSettings()
+                .tabItem { Label("LaTeX", systemImage: "chevron.left.forwardslash.chevron.right") }
         }
     }
 }
 
 /// A tab of the settings, as wide as all of them and as tall as its content, so that
 /// nothing scrolls and no scroller appears.
-private struct SettingsTab<Content: View>: View {
+struct SettingsTab<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {

@@ -2,6 +2,12 @@
 
 What changed in Leser from version to version. Deutsche Fassung: [CHANGELOG.md](CHANGELOG.md).
 
+## Unreleased
+
+### New
+
+**From the PDF to the LaTeX source.** A ⇧⌘-click or “Show Source” in the context menu opens that place in the source, in the right file and at the right line. The document has to be typeset with SyncTeX for this (option “-synctex=1”). Choose the editor in the settings under “LaTeX”: Visual Studio Code, PhpStorm, TextMate, BBEdit, or any other that opens files by an address.
+
 ## 1.1.2 – 26 October 2026
 
 ### Improved

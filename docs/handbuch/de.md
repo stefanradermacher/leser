@@ -105,6 +105,12 @@ Nennt ein Text eine Seite in einem anderen Dokument, etwa „(Atlas der Sterne, 
 
 Ob das andere Dokument in einem neuen Tab oder in der zweiten Ansicht aufgeht, legst du in den Einstellungen unter „Verweise“ fest. Dort stehen auch alle zugeordneten Dokumente; du kannst sie im Finder zeigen, einer anderen Datei zuordnen oder die Zuordnung entfernen.
 
+## Vom PDF zum LaTeX-Quelltext
+
+Wer mit LaTeX schreibt, kommt mit einem Klick mit ⇧⌘ von einer Stelle im PDF zur passenden Zeile im Quelltext, auch über „Quelltext anzeigen“ im Kontextmenü. Dafür muss das Dokument mit der Option „-synctex=1“ übersetzt sein; dann liegt neben dem PDF eine Datei mit der Endung „synctex.gz“.
+
+Beim ersten Mal bittet Leser um Zugriff auf den Ordner des Projekts. Wählst du gleich den Ordner, in dem alle deine Projekte liegen, fragt es nicht wieder. Welcher Editor den Quelltext öffnet, legst du in den Einstellungen unter „LaTeX“ fest. Steht deiner nicht in der Liste, wähle „Anderer Editor“ und gib die Adresse an, mit der er Dateien öffnet. Visual Studio Code fragt beim ersten Sprung nach, ob Leser die Datei öffnen darf; mit dem Haken im Dialog bleibt es bei dieser einen Frage.
+
 # Suchen
 
 Die Suche findet Wörter im gesamten Dokument. Die Fundstellen erscheinen in einer eigenen Seitenleiste rechts, jeweils mit einem Textausschnitt und der Seitenzahl. Ein Klick darauf springt zur Stelle, und alle Treffer sind im Dokument farbig hervorgehoben.
@@ -203,6 +209,7 @@ Die wichtigsten Befehle lassen sich ohne Maus erreichen:
 | Lesezeichen ein- und ausblenden | ⌃⌘3 |
 | Seite verschieben | Leertaste halten und ziehen |
 | Ansicht teilen | ⌃⌘T |
+| LaTeX-Quelltext anzeigen | ⇧⌘ und Klick |
 | Dokumentinformationen | ⌘I |
 | Drucken | ⌘P |
 
@@ -217,7 +224,8 @@ Leser übermittelt keine Daten. Es gibt kein Tracking, keine Analyse und keine W
 - Die zuletzt gelesene Stelle für bis zu 200 Dokumente
 - Deine Lesezeichen
 - Welche Datei zu welchem Titel gehört, für Verweise auf andere Dokumente
+- Ordner, auf die du Leser für LaTeX-Quelltexte Zugriff gegeben hast
 
-Diese Angaben verlassen deinen Mac nicht. Die gespeicherten Stellen lassen sich in den Einstellungen mit einem Schalter wieder löschen, die Zuordnungen unter „Verweise“ einzeln.
+Diese Angaben verlassen deinen Mac nicht. Die gespeicherten Stellen lassen sich in den Einstellungen mit einem Schalter wieder löschen, die Zuordnungen unter „Verweise“ und die Ordner unter „LaTeX“ einzeln.
 
 > Wer möchte, kann die Weiterentwicklung mit einem freiwilligen Trinkgeld unterstützen. Es schaltet nichts frei: Leser bleibt vollständig kostenlos.

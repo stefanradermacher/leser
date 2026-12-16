@@ -19,6 +19,7 @@ Auf deinem Mac merkt sich Leser, damit es beim nächsten Start dort weitermacht,
 - deine Einstellungen (Anzeige, Zoom, Seitenleiste und weitere Optionen)
 - Größe und Position des zuletzt benutzten Fensters
 - die zuletzt gelesene Stelle für bis zu 200 Dokumente, gespeichert als Dateipfad mit Seitenzahl
+- Ordner, auf die du Leser für LaTeX-Quelltexte Zugriff gegeben hast
 - wenige Zählwerte für die gelegentliche Frage, ob Leser die Standard-App für PDFs werden soll
 
 Diese Angaben liegen im Bereich der App auf deinem Mac und verlassen ihn nicht. Die Dateipfade enthalten die Namen deiner Ordner und Dateien, so wie sie auf deinem Mac heißen.
