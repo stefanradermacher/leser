@@ -111,7 +111,7 @@ Wer mit LaTeX schreibt, kommt mit einem Klick mit ⇧⌘ von einer Stelle im PDF
 
 Beim ersten Mal bittet Leser um Zugriff auf den Ordner des Projekts. Wählst du gleich den Ordner, in dem alle deine Projekte liegen, fragt es nicht wieder. Welcher Editor den Quelltext öffnet, legst du in den Einstellungen unter „LaTeX“ fest. Steht deiner nicht in der Liste, wähle „Anderer Editor“ und gib die Adresse an, mit der er Dateien öffnet. Visual Studio Code fragt beim ersten Sprung nach, ob Leser die Datei öffnen darf; mit dem Haken im Dialog bleibt es bei dieser einen Frage.
 
-Der umgekehrte Weg geht auch: Dein Editor zeigt die Zeile, in der du gerade schreibst, in Leser, und Leser hebt sie kurz hervor. Das richtest du einmal im Editor ein. Was dort einzutragen ist, steht zum Kopieren in den Einstellungen unter „LaTeX“, passend zum gewählten Editor. Das passende PDF findet Leser selbst, auch von einem Kapitel in einer eigenen Datei aus. Dafür muss TeX Live oder MacTeX installiert sein. Anleitungen für das Skript „displayline“ aus Skim gelten genauso, nur mit dem Pfad aus den Einstellungen von Leser.
+Der umgekehrte Weg geht auch: Dein Editor zeigt die Zeile, in der du gerade schreibst, in Leser, und Leser hebt sie kurz hervor. Das richtest du einmal im Editor ein. Was dort einzutragen ist, steht zum Kopieren in den Einstellungen unter „LaTeX“, passend zum gewählten Editor. In Bleistift ist nichts einzutragen: Dort zeigt „Bearbeiten → Im PDF zeigen“ (⌃⌘J) die Zeile in Leser. Das passende PDF findet Leser selbst, auch von einem Kapitel in einer eigenen Datei aus. Dafür muss TeX Live oder MacTeX installiert sein. Anleitungen für das Skript „displayline“ aus Skim gelten genauso, nur mit dem Pfad aus den Einstellungen von Leser.
 
 # Suchen
 

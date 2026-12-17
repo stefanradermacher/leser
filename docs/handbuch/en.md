@@ -111,7 +111,7 @@ If you write with LaTeX, a ⇧⌘-click takes you from a place in the PDF to the
 
 The first time, Leser asks for access to the folder of the project. If you choose the folder that holds all your projects, it will not ask again. The editor that opens the source is set under “LaTeX” in the settings. If yours is not in the list, choose “Other Editor” and enter the address it opens files with. Visual Studio Code asks on the first jump whether Leser may open the file; with the box in the dialog checked, it asks only once.
 
-It works the other way round, too: your editor displays the line you are writing in Leser, and Leser highlights it for a moment. You set this up once in the editor. What to enter there is in the settings under “LaTeX”, ready to copy and matching the editor you chose. Leser finds the matching PDF by itself, even from a chapter in a file of its own. TeX Live or MacTeX has to be installed for this. Instructions for the “displayline” script from Skim apply as well, only with the path from the settings of Leser.
+It works the other way round, too: your editor displays the line you are writing in Leser, and Leser highlights it for a moment. You set this up once in the editor. What to enter there is in the settings under “LaTeX”, ready to copy and matching the editor you chose. In Bleistift, there is nothing to enter: “Edit → Show in PDF” (⌃⌘J) displays the line in Leser. Leser finds the matching PDF by itself, even from a chapter in a file of its own. TeX Live or MacTeX has to be installed for this. Instructions for the “displayline” script from Skim apply as well, only with the path from the settings of Leser.
 
 # Searching
 

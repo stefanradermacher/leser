@@ -6,9 +6,9 @@ Was sich in Leser von Version zu Version geändert hat. English version: [CHANGE
 
 ### Neu
 
-**Vom PDF zum LaTeX-Quelltext.** Ein Klick mit ⇧⌘ oder „Quelltext anzeigen“ im Kontextmenü öffnet die Stelle im Quelltext, in der richtigen Datei und Zeile. Dafür muss das Dokument mit SyncTeX übersetzt sein (Option „-synctex=1“). Den Editor wählst du in den Einstellungen unter „LaTeX“: Visual Studio Code, PhpStorm, TextMate, BBEdit oder jeden anderen, der Dateien über eine Adresse öffnet.
+**Vom PDF zum LaTeX-Quelltext.** Ein Klick mit ⇧⌘ oder „Quelltext anzeigen“ im Kontextmenü öffnet die Stelle im Quelltext, in der richtigen Datei und Zeile. Dafür muss das Dokument mit SyncTeX übersetzt sein (Option „-synctex=1“). Den Editor wählst du in den Einstellungen unter „LaTeX“: Bleistift, Visual Studio Code, IntelliJ IDEA, PyCharm, PhpStorm, TextMate, BBEdit oder jeden anderen, der Dateien über eine Adresse öffnet.
 
-**Vom Editor ins PDF.** Dein Editor zeigt die Zeile, in der du schreibst, in Leser, und Leser hebt sie kurz hervor. Was dafür in PhpStorm, Visual Studio Code, BBEdit, TextMate oder einem anderen Editor einzutragen ist, steht zum Kopieren in den Einstellungen unter „LaTeX“. Anleitungen für Skim gelten genauso.
+**Vom Editor ins PDF.** Dein Editor zeigt die Zeile, in der du schreibst, in Leser, und Leser hebt sie kurz hervor. Was dafür in Bleistift, Visual Studio Code, IntelliJ IDEA, PyCharm, PhpStorm, TextMate, BBEdit oder einem anderen Editor einzutragen ist, steht zum Kopieren in den Einstellungen unter „LaTeX“. Anleitungen für Skim gelten genauso.
 
 ### Verbessert
 

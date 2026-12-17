@@ -75,10 +75,19 @@ final class SourceJump {
                   String(localized: "Wähle in den Einstellungen unter „LaTeX“, welcher Editor den Quelltext öffnen soll."), in: window)
             return
         }
-        NSWorkspace.shared.open([url], withApplicationAt: application,
-                                configuration: NSWorkspace.OpenConfiguration()) { _, error in
-            guard let error else { return }
-            Task { @MainActor in NSApp.presentError(error) }
+        Task {
+            do {
+                // Bleistift runs in the sandbox as well. Opening the file gives it access, which
+                // an address cannot do; the address then names the line.
+                if editor == .bleistift {
+                    try await NSWorkspace.shared.open([URL(fileURLWithPath: path)], withApplicationAt: application,
+                                                      configuration: NSWorkspace.OpenConfiguration())
+                }
+                try await NSWorkspace.shared.open([url], withApplicationAt: application,
+                                                  configuration: NSWorkspace.OpenConfiguration())
+            } catch {
+                NSApp.presentError(error)
+            }
         }
     }
 
@@ -201,7 +210,7 @@ final class SourceJump {
 /// The editors Leser can open a source file in at a line. Each has a kind of address for that;
 /// any other editor with one can be used with an address of the user's own.
 enum SourceEditor: String, CaseIterable, Identifiable {
-    case visualStudioCode, phpStorm, textMate, bbEdit, custom
+    case bleistift, visualStudioCode, intelliJ, pyCharm, phpStorm, textMate, bbEdit, custom
 
     static let key = "sourceEditor"
     static let templateKey = "sourceEditorAddress"
@@ -214,7 +223,10 @@ enum SourceEditor: String, CaseIterable, Identifiable {
     /// Names of programs, the same in every language.
     var name: String {
         switch self {
+        case .bleistift: "Bleistift"
         case .visualStudioCode: "Visual Studio Code"
+        case .intelliJ: "IntelliJ IDEA"
+        case .pyCharm: "PyCharm"
         case .phpStorm: "PhpStorm"
         case .textMate: "TextMate"
         case .bbEdit: "BBEdit"
@@ -224,7 +236,10 @@ enum SourceEditor: String, CaseIterable, Identifiable {
 
     private var template: String {
         switch self {
+        case .bleistift: "bleistift://open?file={datei}&line={zeile}"
         case .visualStudioCode: "vscode://file{datei}:{zeile}"
+        case .intelliJ: "idea://open?file={datei}&line={zeile}"
+        case .pyCharm: "pycharm://open?file={datei}&line={zeile}"
         case .phpStorm: "phpstorm://open?file={datei}&line={zeile}"
         case .textMate: "txmt://open?url=file://{datei}&line={zeile}"
         case .bbEdit: "x-bbedit://open?url=file://{datei}&line={zeile}"
@@ -257,21 +272,25 @@ enum SourceEditor: String, CaseIterable, Identifiable {
         return url
     }
 
-    private var bundleIdentifier: String? {
+    /// The free community editions, no longer released, are programs of their own.
+    private var bundleIdentifiers: [String] {
         switch self {
-        case .visualStudioCode: "com.microsoft.VSCode"
-        case .phpStorm: "com.jetbrains.PhpStorm"
-        case .textMate: "com.macromates.TextMate"
-        case .bbEdit: "com.barebones.bbedit"
-        case .custom: nil
+        case .bleistift: ["com.stefanradermacher.bleistift"]
+        case .visualStudioCode: ["com.microsoft.VSCode"]
+        case .intelliJ: ["com.jetbrains.intellij", "com.jetbrains.intellij.ce"]
+        case .pyCharm: ["com.jetbrains.pycharm", "com.jetbrains.pycharm.ce"]
+        case .phpStorm: ["com.jetbrains.PhpStorm"]
+        case .textMate: ["com.macromates.TextMate"]
+        case .bbEdit: ["com.barebones.bbedit"]
+        case .custom: []
         }
     }
 
     /// Where the editor is. Not simply the program that opens its addresses: BBEdit, for one,
     /// takes those of TextMate as well.
     var application: URL? {
-        if let bundleIdentifier {
-            return NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleIdentifier)
+        if self != .custom {
+            return bundleIdentifiers.lazy.compactMap(NSWorkspace.shared.urlForApplication(withBundleIdentifier:)).first
         }
         return url(path: "/", line: 1).flatMap { NSWorkspace.shared.urlForApplication(toOpen: $0) }
     }

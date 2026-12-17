@@ -230,6 +230,9 @@ struct SyncTeXTests {
         let path = "/Über Bäume/a&b #1.tex"
         let encoded = "/%C3%9Cber%20B%C3%A4ume/a%26b%20%231.tex"
         #expect(SourceEditor.visualStudioCode.url(path: path, line: 7)?.absoluteString == "vscode://file\(encoded):7")
+        #expect(SourceEditor.bleistift.url(path: path, line: 7)?.absoluteString == "bleistift://open?file=\(encoded)&line=7")
+        #expect(SourceEditor.intelliJ.url(path: path, line: 7)?.absoluteString == "idea://open?file=\(encoded)&line=7")
+        #expect(SourceEditor.pyCharm.url(path: path, line: 7)?.absoluteString == "pycharm://open?file=\(encoded)&line=7")
         #expect(SourceEditor.phpStorm.url(path: path, line: 7)?.absoluteString == "phpstorm://open?file=\(encoded)&line=7")
         #expect(SourceEditor.textMate.url(path: path, line: 7)?.absoluteString == "txmt://open?url=file://\(encoded)&line=7")
         // The same file name, spelled with separate accents.
@@ -289,6 +292,9 @@ struct SyncTeXTests {
     @Test func scriptsForEditors() {
         let call = "#!/bin/bash\n\"\(EditorSetup.script)\" "
         #expect(EditorSetup.text(for: .bbEdit) == call + "\"$BB_DOC_SELSTART_LINE\" \"$BB_DOC_PATH\"\n")
+        for editor in [SourceEditor.intelliJ, .pyCharm, .phpStorm] {
+            #expect(EditorSetup.text(for: editor) == "$LineNumber$ \"$FilePath$\"")
+        }
         // Without the last line, TextMate would delete selected text.
         #expect(EditorSetup.text(for: .textMate)
                 == call + "\"${TM_SELECTION%%[^0-9]*}\" \"$TM_FILEPATH\"\nexit 200\n")

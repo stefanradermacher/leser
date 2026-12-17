@@ -6,9 +6,9 @@ What changed in Leser from version to version. Deutsche Fassung: [CHANGELOG.md](
 
 ### New
 
-**From the PDF to the LaTeX source.** A ⇧⌘-click or “Show Source” in the context menu opens that place in the source, in the right file and at the right line. The document has to be typeset with SyncTeX for this (option “-synctex=1”). Choose the editor in the settings under “LaTeX”: Visual Studio Code, PhpStorm, TextMate, BBEdit, or any other that opens files by an address.
+**From the PDF to the LaTeX source.** A ⇧⌘-click or “Show Source” in the context menu opens that place in the source, in the right file and at the right line. The document has to be typeset with SyncTeX for this (option “-synctex=1”). Choose the editor in the settings under “LaTeX”: Bleistift, Visual Studio Code, IntelliJ IDEA, PyCharm, PhpStorm, TextMate, BBEdit, or any other that opens files by an address.
 
-**From the editor to the PDF.** Your editor displays the line you are writing in Leser, and Leser highlights it for a moment. What to enter for this in PhpStorm, Visual Studio Code, BBEdit, TextMate, or another editor is in the settings under “LaTeX”, ready to copy. Instructions for Skim apply as well.
+**From the editor to the PDF.** Your editor displays the line you are writing in Leser, and Leser highlights it for a moment. What to enter for this in Bleistift, Visual Studio Code, IntelliJ IDEA, PyCharm, PhpStorm, TextMate, BBEdit, or another editor is in the settings under “LaTeX”, ready to copy. Instructions for Skim apply as well.
 
 ### Improved
 

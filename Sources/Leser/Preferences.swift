@@ -238,7 +238,7 @@ struct SettingsView: View {
             ReferenceSettings()
                 .tabItem { Label("Verweise", systemImage: "link") }
             SourceSettings()
-                .tabItem { Label("LaTeX", systemImage: "chevron.left.forwardslash.chevron.right") }
+                .tabItem { Label("LaTeX", image: "TeX") }
         }
     }
 }

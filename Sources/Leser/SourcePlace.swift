@@ -155,7 +155,8 @@ struct EditorSetup: View {
             "latex-workshop.view.pdf.external.synctex.command": "\(script)",
             "latex-workshop.view.pdf.external.synctex.args": ["%LINE%", "%PDF%", "%TEX%"],
             """
-        case .phpStorm: #"$LineNumber$ "$FilePath$""#
+        case .bleistift: ""
+        case .intelliJ, .pyCharm, .phpStorm: #"$LineNumber$ "$FilePath$""#
         case .textMate:
             // TM_LINE_NUMBER is missing while text is selected; TM_SELECTION starts with the line
             // in any case. A new command replaces the selection with its output, which would
@@ -178,11 +179,13 @@ struct EditorSetup: View {
     var body: some View {
         Section {
             switch editor {
+            case .bleistift:
+                LabeledContent("Befehl in Bleistift") { Text("Im PDF zeigen (⌃⌘J)") }
             case .visualStudioCode:
                 CopyRow(title: "Einstellungen für LaTeX Workshop", text: Self.text(for: editor), shown: "settings.json")
             case .bbEdit, .textMate:
                 CopyRow(title: "Skript für \(editor.name)", text: Self.text(for: editor), shown: "displayline")
-            case .phpStorm, .custom:
+            case .intelliJ, .pyCharm, .phpStorm, .custom:
                 CopyRow(title: "Programm", text: Self.script)
                 CopyRow(title: "Argumente", text: Self.text(for: editor))
             }
@@ -190,10 +193,12 @@ struct EditorSetup: View {
             Text("Vom Editor zum PDF")
         } footer: {
             switch editor {
+            case .bleistift:
+                SettingsFooter("„Bearbeiten → Im PDF zeigen“ oder ein Klick mit ⇧⌘ in den Text zeigt die Zeile in Leser. In Bleistift ist nichts einzurichten.")
             case .visualStudioCode:
                 SettingsFooter("Füge die Einstellungen in die Datei „settings.json“ von Visual Studio Code ein. Die Erweiterung LaTeX Workshop zeigt die Zeile dann mit ⌥⌘J in Leser.")
-            case .phpStorm:
-                SettingsFooter("Lege in PhpStorm unter „Tools → External Tools“ ein Werkzeug mit diesen Angaben an und gib ihm unter „Keymap“ ein Tastenkürzel.")
+            case .intelliJ, .pyCharm, .phpStorm:
+                SettingsFooter("Lege in \(editor.name) unter „Tools → External Tools“ ein Werkzeug mit diesen Angaben an und gib ihm unter „Keymap“ ein Tastenkürzel.")
             case .bbEdit:
                 SettingsFooter("Sichere das Skript als „In Leser zeigen.sh“ in dem Ordner, den BBEdit im Skriptmenü mit „Open Scripts Folder“ öffnet. Es steht danach in diesem Menü.")
             case .textMate:

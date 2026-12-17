@@ -2751,16 +2751,6 @@
         }
       }
     },
-    "Lege in PhpStorm unter „Tools → External Tools“ ein Werkzeug mit diesen Angaben an und gib ihm unter „Keymap“ ein Tastenkürzel.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In PhpStorm, create a tool with these values under “Tools → External Tools” and give it a shortcut under “Keymap”."
-          }
-        }
-      }
-    },
     "Sichere das Skript als „In Leser zeigen.sh“ in dem Ordner, den BBEdit im Skriptmenü mit „Open Scripts Folder“ öffnet. Es steht danach in diesem Menü.": {
       "localizations": {
         "en": {
@@ -2787,6 +2777,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "In TextMate, select a bundle under “Bundles → Edit Bundles…” and create a command in it with ⌘N. Paste the script and give the command a shortcut under “Key Equivalent”."
+          }
+        }
+      }
+    },
+    "Lege in %@ unter „Tools → External Tools“ ein Werkzeug mit diesen Angaben an und gib ihm unter „Keymap“ ein Tastenkürzel.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %@, create a tool with these values under “Tools → External Tools” and give it a shortcut under “Keymap”."
+          }
+        }
+      }
+    },
+    "Befehl in Bleistift": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Command in Bleistift"
+          }
+        }
+      }
+    },
+    "Im PDF zeigen (⌃⌘J)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in PDF (⌃⌘J)"
+          }
+        }
+      }
+    },
+    "„Bearbeiten → Im PDF zeigen“ oder ein Klick mit ⇧⌘ in den Text zeigt die Zeile in Leser. In Bleistift ist nichts einzurichten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Edit → Show in PDF” or a ⇧⌘-click in the text displays the line in Leser. There is nothing to set up in Bleistift."
           }
         }
       }
