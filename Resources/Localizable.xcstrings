@@ -320,6 +320,17 @@
         }
       }
     },
+    "Automatisch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic"
+          }
+        }
+      }
+    },
     "Autor": {
       "extractionState": "manual",
       "localizations": {
@@ -1286,6 +1297,17 @@
         }
       }
     },
+    "Leser hat die Seitenzahlen auf den Seiten erkannt. Stimmt die Zahl nicht, trage die gedruckte ein.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leser has recognised the page numbers on the pages. If the number is not right, enter the printed one."
+          }
+        }
+      }
+    },
     "Leser hat kein Tracking, keine Analyse und keine Werbung und baut selbst keine Verbindungen ins Internet auf; nur ein freiwilliges Trinkgeld läuft über den App Store. Deine Dokumente und Einstellungen bleiben auf deinem Mac.": {
       "extractionState": "manual",
       "localizations": {
@@ -1293,6 +1315,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leser has no tracking, no analytics and no advertising, and it never connects to the internet on its own; only a voluntary tip goes through the App Store. Your documents and settings stay on your Mac."
+          }
+        }
+      }
+    },
+    "Leser hat keine gedruckten Seitenzahlen erkannt und zählt die Seiten. Steht auf der Seite eine andere Zahl, trage sie ein.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leser has not recognised any printed page numbers and counts the pages. If the page shows a different number, enter it."
           }
         }
       }
@@ -2011,6 +2044,17 @@
         }
       }
     },
+    "Seitenzahl": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page number"
+          }
+        }
+      }
+    },
     "Sepia": {
       "extractionState": "manual",
       "localizations": {
@@ -2308,6 +2352,17 @@
         }
       }
     },
+    "Von dir festgelegt. Danach richten sich alle Seitenzahlen in diesem Dokument.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set by you. All page numbers in this document go by it."
+          }
+        }
+      }
+    },
     "Vorherige Seite": {
       "extractionState": "manual",
       "localizations": {
@@ -2447,6 +2502,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose which editor opens the source in Settings under “LaTeX”."
+          }
+        }
+      }
+    },
+    "Zahl auf der aktuellen Seite (%lld von %lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Number on the current page (%lld of %lld)"
           }
         }
       }

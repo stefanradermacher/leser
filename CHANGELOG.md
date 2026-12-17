@@ -10,6 +10,8 @@ Was sich in Leser von Version zu Version geändert hat. English version: [CHANGE
 
 **Vom Editor ins PDF.** Dein Editor zeigt die Zeile, in der du schreibst, in Leser, und Leser hebt sie kurz hervor. Was dafür in Bleistift, Visual Studio Code, IntelliJ IDEA, PyCharm, PhpStorm, TextMate, BBEdit oder einem anderen Editor einzutragen ist, steht zum Kopieren in den Einstellungen unter „LaTeX“. Anleitungen für Skim gelten genauso.
 
+**Gedruckte Seitenzahlen.** Viele PDFs haben einen Umschlag oder ein Vorwort vor Seite 1, geben aber keine Seitenbezeichnungen an. Leser liest die Zahlen jetzt von den Seiten ab, auch römische: „Gehe zu Seite“, Verweise wie „siehe Seite 12“, Gliederung, Lesezeichen und Suchergebnisse richten sich danach. Erkennt Leser sie nicht, trägst du in den Dokumentinformationen ein, welche Zahl auf der aktuellen Seite steht.
+
 **Verweise in geteilter Ansicht öffnen.** Ein Rechtsklick auf einen Link oder eine Seitenangabe bietet jetzt „In geteilter Ansicht öffnen“. Das Ziel erscheint in der anderen Hälfte des Fensters, und der Text, in dem du gerade liest, bleibt stehen.
 
 ### Verbessert

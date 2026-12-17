@@ -69,7 +69,8 @@ final class ReaderState {
     var documentInfo: DocumentInfo?
 
     func showDocumentInfo() {
-        documentInfo = DocumentInfo(document: active.document, location: active.location, displayName: active.displayName)
+        documentInfo = DocumentInfo(document: active.document, location: active.location, displayName: active.displayName,
+                                    numbering: active.numbering, pageIndex: active.pageIndex)
     }
     /// Incremented to ask the window to show its sidebar.
     private(set) var sidebarRevealRequest = 0
@@ -361,6 +362,8 @@ final class ReaderState {
                 self.replaceSecondary(with: newSecondary, focus: focus === secondary)
             }
             BookmarkList.carryOver(from: old.documentKey, to: replacement.documentKey)
+            PageNumbering.carryOver(from: old.documentKey, to: replacement.documentKey)
+            replacement.numbering.useStored(for: replacement.documentKey)
             old.stop()
             self.primary = replacement
             replacement.splitPosition = { [weak self] in self?.splitPosition() }
@@ -378,6 +381,8 @@ final class ReaderState {
                 restoring: old.snapshot()
             )
             BookmarkList.carryOver(from: old.documentKey, to: replacement.documentKey)
+            PageNumbering.carryOver(from: old.documentKey, to: replacement.documentKey)
+            replacement.numbering.useStored(for: replacement.documentKey)
             self.replaceSecondary(with: replacement, focus: self.focusedModel() === old)
         }
     }

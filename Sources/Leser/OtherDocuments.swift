@@ -139,6 +139,8 @@ final class OtherDocuments {
         }
         switch page {
         case .number(let number):
+            // The reader may have given the numbers of its pages since.
+            entry.references.numbering.useStored(for: DocumentKey.key(for: entry.document, fileURL: url))
             return (url, entry.document, entry.references.pageIndex(forNumber: number))
         case .index(let index):
             return (url, entry.document, index < entry.document.pageCount ? index : nil)

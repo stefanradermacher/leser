@@ -69,7 +69,7 @@ struct SidebarView: View {
         Group {
             switch state.sidebarMode {
             case .outline: OutlineListView(model: model, state: state)
-            case .thumbnails: ThumbnailSidebar(pdfView: model.pdfView)
+            case .thumbnails: ThumbnailSidebar(pdfView: model.pdfView, numbering: model.numbering.revision)
             }
         }
         // Fill the sidebar so the switcher stays at the top, whatever the content.
@@ -100,16 +100,21 @@ struct SidebarView: View {
 /// and a click shows that page.
 struct ThumbnailSidebar: NSViewRepresentable {
     let pdfView: PDFView
+    /// The revision of the page numbers, which the list reads only when it is set up.
+    let numbering: Int
 
     func makeNSView(context: Context) -> SidebarThumbnailView {
         let view = SidebarThumbnailView()
+        view.numbering = numbering
         view.pdfView = pdfView
         return view
     }
 
     func updateNSView(_ nsView: SidebarThumbnailView, context: Context) {
         // In a split window the sidebar follows the active view.
-        if nsView.pdfView !== pdfView {
+        if nsView.pdfView !== pdfView || nsView.numbering != numbering {
+            nsView.numbering = numbering
+            nsView.pdfView = nil
             nsView.pdfView = pdfView
             nsView.revealCurrentPageSoon()
         }
@@ -117,6 +122,8 @@ struct ThumbnailSidebar: NSViewRepresentable {
 }
 
 final class SidebarThumbnailView: PDFThumbnailView {
+    var numbering = 0
+
     override init(frame: NSRect) {
         super.init(frame: frame)
         backgroundColor = .clear
@@ -261,8 +268,8 @@ struct OutlineRow: View {
             Text(node.title)
                 .lineLimit(2)
             Spacer(minLength: 4)
-            if let pageLabel = node.pageLabel {
-                Text(pageLabel)
+            if let page = node.pageIndex {
+                Text(model.label(ofPage: page))
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
             }
@@ -304,7 +311,7 @@ struct SearchResultsView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(match.context)
                                 .lineLimit(2)
-                            Text("Seite \(match.pageLabel)")
+                            Text("Seite \(model.label(ofPage: match.pageIndex))")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }

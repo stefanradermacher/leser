@@ -10,6 +10,8 @@ What changed in Leser from version to version. Deutsche Fassung: [CHANGELOG.md](
 
 **From the editor to the PDF.** Your editor displays the line you are writing in Leser, and Leser highlights it for a moment. What to enter for this in Bleistift, Visual Studio Code, IntelliJ IDEA, PyCharm, PhpStorm, TextMate, BBEdit, or another editor is in the settings under “LaTeX”, ready to copy. Instructions for Skim apply as well.
 
+**Printed page numbers.** Many PDFs have a cover or a preface before page 1 but do not contain page labels. Leser now reads the numbers off the pages, Roman ones included: “Go to Page”, references such as “see page 12”, the outline, bookmarks, and search results go by them. If Leser does not recognise them, enter the number of the current page in the document information.
+
 **Open references in split view.** A right-click on a link or page reference now offers “Open in Split View”. The target appears in the other half of the window, and the text you are reading stays where it is.
 
 ### Improved

@@ -85,13 +85,18 @@ struct PageReferenceTests {
     // MARK: Page numbers
 
     @Test func positionCountsOnlyWhereThePageShowsIt() {
-        // No page labels and a cover before page 1: the fifth page prints "4", so position 5
-        // is not page 5, and the reference is left alone rather than leading astray.
-        #expect(targets("Siehe Seite 5.") { $0.printedNumber = { $0 == 0 ? nil : "\($0)" } }.isEmpty)
+        // No page labels and numbers that make no sense: the fifth page prints "9", so it is not
+        // page 5, and the reference is left alone rather than leading astray.
+        #expect(targets("Siehe Seite 5.") { $0.printedNumber = { "\($0 % 2 == 0 ? $0 + 5 : 40 - $0 * 3)" } }.isEmpty)
         // Printed numbers matching the position.
         #expect(targets("Siehe Seite 5.") == [.page(4)])
         // Nothing printed at all.
         #expect(targets("Siehe Seite 5.") { $0.printedNumber = { _ in nil } }.isEmpty)
+    }
+
+    @Test func printedNumbersAfterACover() {
+        // The fifth page prints "4", so page 5 is the sixth.
+        #expect(targets("Siehe Seite 5.") { $0.printedNumber = { $0 == 0 ? nil : "\($0)" } } == [.page(5)])
     }
 
     @Test func pageLabelsDecide() {

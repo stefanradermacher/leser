@@ -123,7 +123,7 @@ Ein neu erzeugtes PDF bekommt meist eine neue Kennung. Leser merkt sich deshalb 
 
 Ruht der Mauszeiger kurz auf einem Link ins selbe Dokument, zeigt ein kleines Fenster die Zielstelle, ohne dass man die Seite verlässt.
 
-**Seitenangaben** im Text wie „siehe Seite 12“, „(Seite 7)“ oder „on page 359“ behandelt Leser wie Links, mit derselben Vorschau und einem Sprung bei Klick. Gezählt wird nach den Seitenbezeichnungen des PDFs; hat es keine, nach der Position, aber nur, wenn die Zielseite die Zahl auch gedruckt trägt. Leser nimmt lieber eine Angabe nicht, als falsch zu springen: Steht ein fremder Titel davor oder danach, ist es kein Verweis ins eigene Dokument.
+**Seitenangaben** im Text wie „siehe Seite 12“, „(Seite 7)“ oder „on page 359“ behandelt Leser wie Links, mit derselben Vorschau und einem Sprung bei Klick. Gezählt wird nach den Seitenbezeichnungen des PDFs; hat es keine, nach den gedruckten Zahlen (siehe „Seitenzahlen“). Sind auch die nicht erkannt, zählt die Position, aber nur, wenn die Zielseite die Zahl gedruckt trägt. Leser nimmt lieber eine Angabe nicht, als falsch zu springen: Steht ein fremder Titel davor oder danach, ist es kein Verweis ins eigene Dokument.
 
 **Verweise auf andere Dokumente** wie „(Atlas der Sterne, S. 42)“ oder ein kursiver Titel mit Seitenzahl öffnen das genannte Dokument an der Seite, je nach Einstellung in einem neuen Tab oder in der zweiten Ansicht. Beim ersten Klick fragt Leser, welche Datei zu dem Titel gehört, und merkt sie sich mit einem Security-Scoped Bookmark für alle Dokumente; danach zeigt auch hier die Vorschau die Zielseite. Echte PDF-Links in andere Dateien laufen genauso, mit dem Dateinamen als Titel. Ist das Dokument schon offen, springt Leser dort hin.
 
@@ -166,6 +166,10 @@ Namen und Emoji stehen in der App und folgen deshalb ihrer Sprache; aus dem App 
 Zum Testen ohne echtes Geld liegt `Config/Leser.storekit` bei; das Schema „Leser“ nutzt sie, wenn die App in Xcode mit ⌘R gestartet wird. Builds, die nicht aus dem App Store oder Xcode kommen (z. B. über `build.sh`), zeigen statt der Knöpfe einen Hinweis.
 
 Dieselben Trinkgelder gibt es in einem eigenen kleinen Fenster über **Hilfe → Leser unterstützen …**. Das Hilfe-Menü enthält außerdem das Handbuch (**Hilfe → Leser-Handbuch**, zur App-Sprache passend und offline) und Links zur Projektseite auf GitHub und zum Melden von Fehlern und Ideen.
+
+## Seitenzahlen
+
+Hat ein PDF keine Seitenbezeichnungen, sucht Leser auf bis zu 60 über das Dokument verteilten Seiten Zahlen am oberen und unteren Rand und bestimmt daraus den Versatz zwischen Zahl und Position. Er gilt, wenn mindestens drei Seiten und zwei Fünftel der geprüften ihn stützen und kein anderer annähernd so oft vorkommt; eine Zählung, die mit jedem Kapitel neu beginnt, bleibt deshalb unerkannt. Für das Vorwort werden römische Zahlen gesucht. Der Versatz kann auch negativ sein, etwa bei einem Aufsatz, der auf Seite 233 beginnt. Von Hand festlegen lässt er sich in den Dokumentinformationen. `NumberedPage` gibt die Zahlen als Seitenbezeichnung aus, damit auch die Miniaturen von PDFKit sie zeigen.
 
 ## Dokumentinformationen
 
@@ -223,6 +227,7 @@ Die Änderung selbst bestätigt macOS mit einer eigenen Rückfrage. Lässt macOS
 - `ViewerCommands.swift`: Menübefehle
 - `Bookmarks.swift`: Lesezeichen, ihre Liste in der Seitenleiste und das Fenster zum Anlegen
 - `TextAnchor.swift`: findet Stellen an ihrem Text in einer neuen Fassung wieder und merkt sich, welches Dokument wo lag
+- `PageNumbering.swift`: gedruckte Seitenzahlen für PDFs ohne Seitenbezeichnungen
 - `DocumentKey.swift`: erkennt ein Dokument an seiner Kennung statt am Pfad, für Lesestelle und Lesezeichen
 - `DocumentSearch.swift`: hält die Suchen zweier Ansichten desselben Dokuments auseinander
 - `LinkPreview.swift`: Vorschau beim Zeigen auf Links und Verweise

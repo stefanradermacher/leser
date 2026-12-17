@@ -46,6 +46,8 @@ Ein Dokument öffnest du per Doppelklick, über „Ablage → Öffnen …“ ode
 
 Mit den Pfeiltasten nach links und rechts blätterst du seitenweise, mit den Tasten nach oben und unten sowie mit dem Trackpad scrollst du fortlaufend. Über „Gehe zu Seite …“ springst du direkt zu einer Seitenzahl; die aktuelle Seite steht immer als Untertitel im Fenster.
 
+Beginnt ein Dokument mit einem Umschlag oder Vorwort, ist die gedruckte Seite 12 oft erst die vierzehnte der Datei. Leser richtet sich dann nach den gedruckten Zahlen. Seiten davor, die keine Zahl tragen, stehen mit ihrer Position in Klammern, etwa „(1)“. Stimmt eine Zahl nicht, trage unter „Ablage → Dokumentinformationen“ ein, welche auf der aktuellen Seite steht; Leser merkt sich das für das Dokument.
+
 ## Die Seitenleiste
 
 Links zeigt Leser wahlweise die Gliederung des Dokuments oder Miniaturen aller Seiten. Beides lässt sich mit einem Klick umschalten. In der Gliederung folgt die Markierung deiner Leseposition, sodass du jederzeit siehst, in welchem Kapitel du bist.
@@ -225,6 +227,7 @@ Leser übermittelt keine Daten. Es gibt kein Tracking, keine Analyse und keine W
 - Größe und Position des zuletzt benutzten Fensters
 - Die zuletzt gelesene Stelle für bis zu 200 Dokumente
 - Deine Lesezeichen
+- Seitenzahlen, die du für ein Dokument festgelegt hast
 - Einige Zeilen Text an Lesezeichen und gelesenen Stellen, um sie in einer neuen Fassung wiederzufinden
 - Eine Prüfsumme des Speicherorts, um eine neue Fassung zu erkennen
 - Welche Datei zu welchem Titel gehört, für Verweise auf andere Dokumente

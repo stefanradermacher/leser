@@ -46,6 +46,8 @@ You open a document by double-clicking it, with “File → Open …” or by dr
 
 The left and right arrow keys turn one page at a time; the up and down keys and the trackpad scroll continuously. “Go to Page …” jumps straight to a page number, and the current page is always shown as the window subtitle.
 
+When a document starts with a cover or a preface, the page printed as 12 is often the fourteenth of the file. Leser then goes by the printed numbers. Pages before them that have no number are listed with their position in brackets, such as “(1)”. If a number is not right, enter the one printed on the current page under “File → Document Information”; Leser remembers it for the document.
+
 ## The sidebar
 
 On the left, Leser shows either the outline of the document or thumbnails of every page. A single click switches between them. In the outline the highlight follows your reading position, so you can always see which chapter you are in.
@@ -225,6 +227,7 @@ Leser sends no data anywhere. There is no tracking, no analytics and no advertis
 - Size and position of the last window used
 - The place you last read, for up to 200 documents
 - Your bookmarks
+- Page numbers you have set for a document
 - A few lines of text at bookmarks and places read, to find them again in a new version
 - A checksum of the file’s location, to recognise a new version
 - Which file belongs to which title, for references to other documents

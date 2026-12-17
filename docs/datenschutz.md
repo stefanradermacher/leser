@@ -20,6 +20,7 @@ Auf deinem Mac merkt sich Leser, damit es beim nächsten Start dort weitermacht,
 - Größe und Position des zuletzt benutzten Fensters
 - die zuletzt gelesene Stelle für bis zu 200 Dokumente, gespeichert als Dateipfad mit Seitenzahl
 - deine Lesezeichen
+- Seitenzahlen, die du für ein Dokument festgelegt hast
 - einige Zeilen Text an Lesezeichen und gelesenen Stellen, um sie in einer neuen Fassung des Dokuments wiederzufinden
 - eine Prüfsumme des Speicherorts eines Dokuments, um eine neue Fassung zu erkennen
 - Ordner, auf die du Leser für LaTeX-Quelltexte Zugriff gegeben hast

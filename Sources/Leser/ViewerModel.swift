@@ -67,7 +67,6 @@ struct OutlineNode: Identifiable {
     let id: Int
     let title: String
     let pageIndex: Int?
-    let pageLabel: String?
     /// Where on the page the entry points, in PDF coordinates, if the PDF says so.
     let point: CGPoint?
     let children: [OutlineNode]
@@ -83,7 +82,7 @@ enum LinkTarget: Equatable {
 struct SearchMatch: Identifiable {
     let id: Int
     let selection: PDFSelection
-    let pageLabel: String
+    let pageIndex: Int
     let context: AttributedString
 }
 
@@ -151,6 +150,8 @@ final class ViewerModel {
     @ObservationIgnored private var didInitialLayout = false
     /// Identifies the document for its bookmarks and reading position, see `DocumentKey`.
     let documentKey: String?
+    /// The numbers of the pages, shared with every other view of the document.
+    let numbering: PageNumbering
     @ObservationIgnored private lazy var anchors = AnchorSearch(document)
     @ObservationIgnored private var didAdaptPosition = false
     /// Whether this view remembers the reading position: only the main view of a window does.
@@ -190,8 +191,10 @@ final class ViewerModel {
         restoring: ViewSnapshot? = nil
     ) {
         self.document = document
+        numbering = PageNumbering.of(document)
         self.pageCount = document.pageCount
         documentKey = DocumentKey.key(for: document, fileURL: fileURL ?? location)
+        numbering.useStored(for: documentKey)
         remembersPosition = fileURL != nil
         legacyPath = fileURL?.standardizedFileURL.path
         bookmarks = documentKey.map(BookmarkList.list(for:))
@@ -242,21 +245,24 @@ final class ViewerModel {
     // MARK: - Page navigation
 
     var pageLabel: String {
-        document.page(at: pageIndex)?.label ?? "\(pageIndex + 1)"
+        numbering.label(at: pageIndex)
     }
 
     /// The labels of all pages, as printed on them when the PDF says so ("xi", "12"), otherwise
-    /// the page numbers. Read once, when first needed.
-    @ObservationIgnored private lazy var pageLabels: [String] = (0..<pageCount).map { index in
-        document.page(at: index)?.label ?? "\(index + 1)"
-    }
+    /// the page numbers, see `PageNumbering`.
+    private var pageLabels: [String] { numbering.labels }
 
     /// Room for the longest page label in the toolbar, so the page buttons keep their size.
-    @ObservationIgnored lazy var pageLabelWidth: CGFloat = {
+    var pageLabelWidth: CGFloat {
+        let revision = numbering.revision
+        if let known = knownLabelWidth, known.revision == revision { return known.width }
         let font = NSFont.systemFont(ofSize: NSFont.systemFontSize)
         let widest = pageLabels.map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
-        return ceil(max(widest, 16)) + 16
-    }()
+        let width = ceil(max(widest, 16)) + 16
+        knownLabelWidth = (revision, width)
+        return width
+    }
+    @ObservationIgnored private var knownLabelWidth: (revision: Int, width: CGFloat)?
 
     /// Whether the document numbers its pages differently from their position, for instance
     /// with roman numerals for the front matter.
@@ -438,6 +444,7 @@ final class ViewerModel {
                 pdfView.go(to: first)
             }
         }
+        Task { [numbering] in await numbering.detectInBackground() }
         if let bookmarks {
             Task { [document, location] in await bookmarks.adapt(to: document, at: location) }
         }
@@ -602,7 +609,6 @@ final class ViewerModel {
                     id: id,
                     title: title.isEmpty ? String(localized: "Ohne Titel") : title,
                     pageIndex: index,
-                    pageLabel: page?.label ?? index.map { "\($0 + 1)" },
                     point: destination.flatMap { Self.specifiedPoint(of: $0) },
                     children: children(of: child)
                 )
@@ -625,7 +631,7 @@ final class ViewerModel {
 
     /// The label of a page as printed on it, otherwise its number.
     func label(ofPage index: Int) -> String {
-        index < pageCount ? pageLabels[index] : "\(index + 1)"
+        numbering.label(at: index)
     }
 
     func goTo(_ bookmark: Bookmark) {
@@ -760,7 +766,7 @@ final class ViewerModel {
         let match = SearchMatch(
             id: matches.count + pendingMatches.count,
             selection: selection,
-            pageLabel: page.label ?? "\(index + 1)",
+            pageIndex: index,
             context: Self.context(for: selection)
         )
         // PDFKit finds the matches in page order. The first one on the start page or after it
@@ -982,7 +988,8 @@ final class ReaderPDFView: PDFView {
 
     func pageReference(at location: NSPoint) -> (page: PDFPage, reference: PageReferences.Reference)? {
         guard let document, let page = page(for: location, nearest: false) else { return nil }
-        if pageReferences?.document !== document || pageReferences?.assignmentsRevision != OtherDocuments.revision {
+        if pageReferences?.document !== document || pageReferences?.assignmentsRevision != OtherDocuments.revision
+            || pageReferences?.numberingRevision != pageReferences?.numbering.revision {
             pageReferences = PageReferences(document: document, name: documentName)
         }
         guard let reference = pageReferences?.reference(at: convert(location, to: page), on: page)

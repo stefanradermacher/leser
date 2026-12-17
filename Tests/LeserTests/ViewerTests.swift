@@ -120,7 +120,7 @@ struct ViewerTests {
             #expect(await eventually { model.pageIndex == 2 })
 
             await search("treffer", in: model)
-            #expect(model.matches.map(\.pageLabel) == ["1", "2", "5", "6"])
+            #expect(model.matches.map { model.label(ofPage: $0.pageIndex) } == ["1", "2", "5", "6"])
             // The first match on the current page or after it is shown, not the first of all.
             #expect(model.currentMatchIndex == 2)
             model.nextMatch()

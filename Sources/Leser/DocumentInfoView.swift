@@ -29,9 +29,15 @@ struct DocumentInfo {
     var pages: [Entry] = []
     var security: [Entry] = []
     var location: URL?
+    let numbering: PageNumbering
+    /// The page shown, whose number the reader can give.
+    let pageIndex: Int
 
-    init(document: PDFDocument, location: URL?, displayName: String) {
+    @MainActor
+    init(document: PDFDocument, location: URL?, displayName: String, numbering: PageNumbering, pageIndex: Int) {
         self.location = location
+        self.numbering = numbering
+        self.pageIndex = pageIndex
 
         // File
         file.append(Entry(label: String(localized: "Name"), value: location?.lastPathComponent ?? displayName))
@@ -152,6 +158,9 @@ struct DocumentInfoView: View {
                 section("Datei", info.file)
                 section("Dokument", info.metadata)
                 section("Seiten", info.pages)
+                if !info.numbering.hasLabels {
+                    PageNumberSection(numbering: info.numbering, pageIndex: info.pageIndex)
+                }
                 section("Sicherheit", info.security)
             }
             .formStyle(.grouped)
@@ -186,5 +195,66 @@ struct DocumentInfoView: View {
                 }
             }
         }
+    }
+}
+
+/// The number of the page shown, for a document that does not say how its pages are numbered.
+private struct PageNumberSection: View {
+    let numbering: PageNumbering
+    let pageIndex: Int
+
+    @State private var input = ""
+
+    /// What the field shows without being edited; nothing on a page before the numbered ones.
+    private var current: String {
+        let label = numbering.label(at: pageIndex)
+        return Int(label) == nil ? "" : label
+    }
+
+    private var explanation: LocalizedStringKey {
+        if numbering.isManual { return "Von dir festgelegt. Danach richten sich alle Seitenzahlen in diesem Dokument." }
+        if numbering.offset != nil { return "Leser hat die Seitenzahlen auf den Seiten erkannt. Stimmt die Zahl nicht, trage die gedruckte ein." }
+        return "Leser hat keine gedruckten Seitenzahlen erkannt und zählt die Seiten. Steht auf der Seite eine andere Zahl, trage sie ein."
+    }
+
+    var body: some View {
+        Section {
+            LabeledContent("Zahl auf der aktuellen Seite (\(pageIndex + 1) von \(numbering.labels.count))") {
+                HStack {
+                    if numbering.isManual {
+                        Button("Automatisch") {
+                            numbering.setNumber(nil, ofPage: pageIndex)
+                            input = current
+                        }
+                    }
+                    TextField("Seitenzahl", text: $input)
+                        .labelsHidden()
+                        .textFieldStyle(.roundedBorder)
+                        .multilineTextAlignment(.trailing)
+                        .monospacedDigit()
+                        .frame(width: 64)
+                        .onSubmit(apply)
+                }
+            }
+        } footer: {
+            Text(explanation)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .onAppear {
+            numbering.detect()
+            input = current
+        }
+        .onDisappear(perform: apply)
+    }
+
+    private func apply() {
+        guard input != current, let number = Int(input.trimmingCharacters(in: .whitespaces)), number > 0 else {
+            input = current
+            return
+        }
+        numbering.setNumber(number, ofPage: pageIndex)
+        input = current
     }
 }

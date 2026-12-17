@@ -41,11 +41,9 @@ final class PageReferences {
     }
 
     let document: PDFDocument
-    private let pageNumbers: [String: Int]
-    /// Whether the PDF sets page labels; without them, a target page has to show its number.
-    private let hasLabels: Bool
-    /// The numbers found printed at the top or bottom of a page, by page index.
-    private var printed: [Int: Set<Int>] = [:]
+    let numbering: PageNumbering
+    /// The numbering of the pages when the references were found.
+    let numberingRevision: Int
     private let ownTitles: [String]
     private var cache: [Int: [Reference]] = [:]
     /// The documents assigned to files when the references were found: a newly assigned title is
@@ -55,8 +53,9 @@ final class PageReferences {
     /// `name` is the document's file name, taken as its title along with the one the PDF sets.
     init(document: PDFDocument, name: String? = nil) {
         self.document = document
-        hasLabels = Self.hasPageLabels(document)
-        pageNumbers = Self.pageNumbers(of: document, hasLabels: hasLabels)
+        numbering = PageNumbering.of(document)
+        numbering.detect()
+        numberingRevision = numbering.revision
         var titles: [String] = []
         if let title = document.documentAttributes?[PDFDocumentAttribute.titleAttribute] as? String {
             titles.append(title)
@@ -66,13 +65,8 @@ final class PageReferences {
         ownTitles = titles.map(OtherDocuments.key(for:)).filter { $0.count >= 3 }
     }
 
-    /// The index of the page with a number, as a reference gives it: by the page labels of
-    /// the PDF, or without them by position, if the page shows the number.
-    func pageIndex(forNumber number: Int) -> Int? {
-        guard let index = pageNumbers[String(number)], hasLabels || printsNumber(number, onPage: index)
-        else { return nil }
-        return index
-    }
+    /// The index of the page with a number, as a reference gives it.
+    func pageIndex(forNumber number: Int) -> Int? { numbering.index(ofNumber: number) }
 
     /// The reference at a point of a page, in page coordinates.
     func reference(at point: CGPoint, on page: PDFPage) -> Reference? {
@@ -453,49 +447,5 @@ final class PageReferences {
     nonisolated static func joined(_ text: String) -> String {
         text.replacingOccurrences(of: #"[-‐­]\s*\n\s*"#, with: "", options: .regularExpression)
             .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
-    }
-
-    // MARK: - Page numbers
-
-    /// Page indexes by page number: the page labels the PDF sets, or, without them, the
-    /// positions of the pages.
-    private static func pageNumbers(of document: PDFDocument, hasLabels: Bool) -> [String: Int] {
-        var numbers: [String: Int] = [:]
-        for index in 0..<document.pageCount {
-            let label = hasLabels ? document.page(at: index)?.label : "\(index + 1)"
-            if let label, Int(label) != nil, numbers[label] == nil { numbers[label] = index }
-        }
-        return numbers
-    }
-
-    private static func hasPageLabels(_ document: PDFDocument) -> Bool {
-        guard let catalog = document.documentRef?.catalog else { return false }
-        var labels: CGPDFDictionaryRef?
-        return CGPDFDictionaryGetDictionary(catalog, "PageLabels", &labels)
-    }
-
-    /// Whether a page has a number printed at its top or bottom, checked where the PDF sets
-    /// no page labels: the position of a page is then only its number if it says so, a cover
-    /// before page 1 would otherwise shift every reference.
-    private func printsNumber(_ number: Int, onPage index: Int) -> Bool {
-        if let known = printed[index] { return known.contains(number) }
-        let lines = (document.page(at: index)?.string ?? "").split(whereSeparator: \.isNewline)
-            .map { $0.trimmingCharacters(in: .whitespaces) }
-        let numbers = Set((lines.prefix(3) + lines.suffix(3)).flatMap(Self.printedNumbers))
-        printed[index] = numbers
-        return numbers.contains(number)
-    }
-
-    /// The page number a line can stand for if it holds nothing but a number. Some documents
-    /// have the number in their text twice, drawn on top of each other, so "1919" can be 19
-    /// as well – and "33" can be 3.
-    private static func printedNumbers(_ line: String) -> [Int] {
-        guard !line.isEmpty, line.count <= 8, line.allSatisfy(\.isASCII), let number = Int(line), number > 0
-        else { return [] }
-        let half = line.prefix(line.count / 2)
-        if line.count.isMultiple(of: 2), half == line.suffix(line.count / 2), let single = Int(half) {
-            return [number, single]
-        }
-        return [number]
     }
 }

@@ -30,7 +30,7 @@ struct Bookmark: Codable, Identifiable, Hashable {
 
     /// The name suggested for a place without a heading.
     static func pageName(_ label: String) -> String {
-        label.allSatisfy(\.isNumber) ? String(localized: "Seite \(label)") : label
+        label.allSatisfy(\.isNumber) || label.hasPrefix("(") ? String(localized: "Seite \(label)") : label
     }
 
     /// Order in the document: by page, and on a page from top to bottom.
@@ -105,6 +105,8 @@ final class BookmarkList {
             }
         }
 
+        let numbering = PageNumbering.of(document)
+        await numbering.detectInBackground()
         var moved = items
         let names = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0.name) })
         for index in moved.indices {
@@ -112,8 +114,9 @@ final class BookmarkList {
                 guard let place = await search.placeInBackground(of: anchor, near: moved[index].page) else { continue }
                 guard place.page != moved[index].page || abs(place.y - moved[index].y) > 2 || place.share < 1 else { continue }
                 // A name suggested from the page number goes along with it.
-                if moved[index].name == Bookmark.pageName("\(moved[index].page + 1)") {
-                    moved[index].name = Bookmark.pageName(document.page(at: place.page)?.label ?? "\(place.page + 1)")
+                if [numbering.label(at: moved[index].page), "\(moved[index].page + 1)"].map(Bookmark.pageName)
+                    .contains(moved[index].name) {
+                    moved[index].name = Bookmark.pageName(numbering.label(at: place.page))
                 }
                 moved[index].page = place.page
                 moved[index].y = place.y
