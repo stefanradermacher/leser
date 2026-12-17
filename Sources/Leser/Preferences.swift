@@ -284,9 +284,7 @@ private struct GeneralSettings: View {
             Section {
                 DefaultAppSettingsRow()
             } footer: {
-                if !DefaultAppOffer.isInstalled {
-                    SettingsFooter("Um Leser als Standard festzulegen, muss die App im Ordner „Programme“ liegen.")
-                }
+                DefaultAppSettingsFooter()
             }
             Section {
                 Picker("Neue Dokumente öffnen", selection: $tabbing) {

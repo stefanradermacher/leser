@@ -561,6 +561,17 @@
         }
       }
     },
+    "Die Standard-App konnte nicht geändert werden.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The default app could not be changed."
+          }
+        }
+      }
+    },
     "Die zugeordnete Datei fehlt oder ist kein lesbares PDF-Dokument. In den Einstellungen unter „Verweise“ kannst du ihr eine andere Datei zuordnen.": {
       "extractionState": "manual",
       "localizations": {
@@ -700,17 +711,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Print…"
-          }
-        }
-      }
-    },
-    "Du kannst es auch im Finder einstellen: Wähle ein PDF aus, öffne „Ablage → Informationen“, wähle unter „Öffnen mit“ Leser und klicke auf „Alle ändern …“.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You can also set it in the Finder: select a PDF, choose “File → Get Info”, choose Leser under “Open with”, and click “Change All…”."
           }
         }
       }
@@ -1099,6 +1099,17 @@
         }
       }
     },
+    "Im Finder geht es auch:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It also works in the Finder:"
+          }
+        }
+      }
+    },
     "Im Finder zeigen": {
       "extractionState": "manual",
       "localizations": {
@@ -1293,17 +1304,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leser is an independent open-source project and will stay completely free. If you would like to buy me something for the continued development, I would appreciate it:"
-          }
-        }
-      }
-    },
-    "Leser konnte nicht als Standard-App für PDFs festgelegt werden.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leser could not be made the default app for PDFs."
           }
         }
       }
@@ -2209,6 +2209,17 @@
         }
       }
     },
+    "Unter dieser macOS-Version lässt sich die Standard-App nur im Finder festlegen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On this version of macOS, the default app can only be set in the Finder."
+          }
+        }
+      }
+    },
     "Untereinander": {
       "extractionState": "manual",
       "localizations": {
@@ -2403,6 +2414,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose the folder that contains the PDF document, or one above it."
+          }
+        }
+      }
+    },
+    "Wähle ein PDF aus, öffne „Ablage → Informationen“, wähle unter „Öffnen mit“ Leser und klicke auf „Alle ändern …“.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a PDF, choose “File → Get Info”, choose Leser under “Open with”, and click “Change All…”."
           }
         }
       }

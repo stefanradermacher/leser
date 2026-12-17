@@ -8,6 +8,10 @@ Was sich in Leser von Version zu Version geändert hat. English version: [CHANGE
 
 **Vom PDF zum LaTeX-Quelltext.** Ein Klick mit ⇧⌘ oder „Quelltext anzeigen“ im Kontextmenü öffnet die Stelle im Quelltext, in der richtigen Datei und Zeile. Dafür muss das Dokument mit SyncTeX übersetzt sein (Option „-synctex=1“). Den Editor wählst du in den Einstellungen unter „LaTeX“: Visual Studio Code, PhpStorm, TextMate, BBEdit oder jeden anderen, der Dateien über eine Adresse öffnet.
 
+### Verbessert
+
+**Standard-App unter macOS 15.** macOS 15 erlaubt Apps aus dem App Store nicht, sich selbst zur Standard-App zu machen. Statt eines Knopfs, der dort nichts bewirkt, zeigen die Einstellungen jetzt, wie es im Finder geht. Wer in der Rückfrage von macOS die bisherige App behält, bekommt keine Fehlermeldung mehr.
+
 ## 1.1.2 – 26. Oktober 2026
 
 ### Verbessert

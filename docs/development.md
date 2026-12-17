@@ -171,7 +171,7 @@ Die Einstellungen (**Leser → Einstellungen …**, ⌘,) sind in vier Tabs gete
 
 **Allgemein**
 
-- **Standard-App für PDF-Dokumente:** welche App gerade PDFs öffnet, mit einem Knopf, um Leser dazu zu machen. Das geht nur, wenn Leser im Ordner „Programme“ liegt.
+- **Standard-App für PDF-Dokumente:** welche App gerade PDFs öffnet, mit einem Knopf, um Leser dazu zu machen. Das geht nur, wenn Leser im Ordner „Programme“ liegt. Das geht erst ab macOS 26.4: Vorher lehnt macOS die Anfrage einer App in der Sandbox ab (`lsd`: „Unentitled request to set default handler“, Fehler -54; für 26.0 bis 26.3 angenommen). Dort zeigen die Einstellungen statt der Knöpfe den Weg über den Finder, und der Balken entfällt. Lehnt ein neueres System ab, gilt das bis zum nächsten macOS-Update (`DefaultAppPermission.swift`). Zum Ansehen: mit `-defaultApp.refusedVersion <laufende Version, etwa 27.3.0>` starten.
 - **Neue Dokumente öffnen:** wie in den Systemeinstellungen (Standard), als Tab oder in einem neuen Fenster
 - **Tableiste auch bei nur einem Dokument anzeigen:** Standard: aus. Die Leiste erscheint dann erst ab zwei Tabs.
 - **An der zuletzt gelesenen Stelle weiterlesen:** merkt sich für bis zu 200 Dokumente die letzte Position (Standard: an), auch eine geteilte Ansicht desselben Dokuments mit Anordnung, Position der zweiten Hälfte und aktiver Hälfte. Zeigte die zweite Hälfte ein anderes Dokument, öffnet Leser wieder ungeteilt: Die Sandbox erlaubt nicht, eine andere Datei ohne erneute Auswahl zu öffnen. Beim Ausschalten werden die gespeicherten Stellen gelöscht.

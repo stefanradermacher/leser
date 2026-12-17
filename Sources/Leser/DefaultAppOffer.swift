@@ -20,7 +20,7 @@ import UniformTypeIdentifiers
 /// - never before PDFs were opened on three different days,
 /// - at most twice, the second time 30 days and three more days of use after the first,
 /// - never again once Leser was the default (switching back was a deliberate choice),
-/// - only when Leser is installed in an Applications folder.
+/// - only when Leser is installed in an Applications folder and macOS lets it change the default.
 @MainActor
 enum DefaultAppOffer {
     static let requiredUsageDays = 3
@@ -63,26 +63,10 @@ enum DefaultAppOffer {
         return folders.contains { path.hasPrefix($0.resolvingSymlinksInPath().path + "/") }
     }
 
-    static func makeDefault() async throws {
-        // macOS asks the user to confirm the change.
-        try await NSWorkspace.shared.setDefaultApplication(at: Bundle.main.bundleURL, toOpen: .pdf)
-        defaults.set(true, forKey: Key.wasDefault)
-    }
-
-    /// Makes Leser the default and says why, if macOS does not let it. Declining macOS's own
-    /// question is no error. Before, a failure went unnoticed and the button seemed to do nothing.
-    static func makeDefaultTellingWhy() async {
-        do {
-            try await makeDefault()
-        } catch let error as NSError where error.domain == NSCocoaErrorDomain && error.code == NSUserCancelledError {
-            return
-        } catch {
-            let alert = NSAlert()
-            alert.messageText = String(localized: "Leser konnte nicht als Standard-App für PDFs festgelegt werden.")
-            alert.informativeText = error.localizedDescription + "\n\n"
-                + String(localized: "Du kannst es auch im Finder einstellen: Wähle ein PDF aus, öffne „Ablage → Informationen“, wähle unter „Öffnen mit“ Leser und klicke auf „Alle ändern …“.")
-            alert.runModal()
-        }
+    /// macOS asks the user to confirm the change.
+    static func makeDefault() async {
+        await DefaultAppPermission.setDefault(Bundle.main.bundleURL, for: .pdf)
+        if isDefault { defaults.set(true, forKey: Key.wasDefault) }
     }
 
     // MARK: Usage and offers
@@ -110,7 +94,7 @@ enum DefaultAppOffer {
             defaults.set(true, forKey: Key.wasDefault)
             return false
         }
-        guard isInstalled, !defaults.bool(forKey: Key.wasDefault) else { return false }
+        guard isInstalled, DefaultAppPermission.isGranted(), !defaults.bool(forKey: Key.wasDefault) else { return false }
 
         return isDue(usageDays: defaults.integer(forKey: Key.usageDays),
                      offers: defaults.integer(forKey: Key.offerCount),
@@ -147,7 +131,8 @@ struct DefaultAppBanner: View {
             Spacer(minLength: 8)
             Button("Als Standard festlegen") {
                 Task {
-                    await DefaultAppOffer.makeDefaultTellingWhy()
+                    await DefaultAppOffer.makeDefault()
+                    DefaultAppPermission.explainIfRefused()
                     onClose()
                 }
             }
@@ -163,6 +148,7 @@ struct DefaultAppBanner: View {
 
 /// Settings row showing the current default app, with a button to change it.
 struct DefaultAppSettingsRow: View {
+    @AppStorage(DefaultAppPermission.refusedKey) private var refused = ""
     @State private var isDefault = DefaultAppOffer.isDefault
     @State private var currentName = DefaultAppOffer.currentDefaultName
 
@@ -175,13 +161,15 @@ struct DefaultAppSettingsRow: View {
                     if let currentName {
                         Text(currentName).foregroundStyle(.secondary)
                     }
-                    Button("Leser als Standard festlegen") {
-                        Task {
-                            await DefaultAppOffer.makeDefaultTellingWhy()
-                            refresh()
+                    if DefaultAppPermission.isGranted(refused: refused) {
+                        Button("Leser als Standard festlegen") {
+                            Task {
+                                await DefaultAppOffer.makeDefault()
+                                refresh()
+                            }
                         }
+                        .disabled(!DefaultAppOffer.isInstalled)
                     }
-                    .disabled(!DefaultAppOffer.isInstalled)
                 }
             }
         }
@@ -193,5 +181,28 @@ struct DefaultAppSettingsRow: View {
     private func refresh() {
         isDefault = DefaultAppOffer.isDefault
         currentName = DefaultAppOffer.currentDefaultName
+    }
+}
+
+/// Below the settings row: how to change the default where Leser cannot, or why its button is off.
+struct DefaultAppSettingsFooter: View {
+    @AppStorage(DefaultAppPermission.refusedKey) private var refused = ""
+    @State private var isDefault = DefaultAppOffer.isDefault
+
+    var body: some View {
+        Group {
+            if isDefault {
+                EmptyView()
+            } else if !DefaultAppPermission.isGranted(refused: refused) {
+                Text(DefaultAppPermission.instructions)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            } else if !DefaultAppOffer.isInstalled {
+                SettingsFooter("Um Leser als Standard festzulegen, muss die App im Ordner „Programme“ liegen.")
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            isDefault = DefaultAppOffer.isDefault
+        }
     }
 }

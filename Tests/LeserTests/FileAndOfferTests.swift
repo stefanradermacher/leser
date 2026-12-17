@@ -75,6 +75,32 @@ struct FileWatcherTests {
 /// When Leser offers to become the default app for PDFs.
 @MainActor
 struct DefaultAppOfferTests {
+    @Test func whereMacOSLetsTheDefaultBeChanged() {
+        func allowed(_ major: Int, _ minor: Int, _ patch: Int = 0, refused: String? = nil) -> Bool {
+            DefaultAppPermission.allows(OperatingSystemVersion(majorVersion: major, minorVersion: minor, patchVersion: patch),
+                                        refused: refused)
+        }
+        #expect(!allowed(15, 8, 4))
+        #expect(!allowed(26, 3))
+        #expect(allowed(26, 4))
+        #expect(allowed(27, 0))
+        // Turned down once: not again before the next update.
+        #expect(!allowed(26, 4, 1, refused: "26.4.1"))
+        #expect(allowed(26, 5, refused: "26.4.1"))
+    }
+
+    @Test func keepingTheCurrentAppIsNoRefusal() {
+        func error(_ code: Int) -> NSError {
+            NSError(domain: NSCocoaErrorDomain, code: NSFileReadUnknownError,
+                    userInfo: [NSUnderlyingErrorKey: NSError(domain: NSOSStatusErrorDomain, code: code)])
+        }
+        #expect(DefaultAppPermission.failure(error(-128)) == .declined)
+        #expect(DefaultAppPermission.failure(error(-54)) == .refused)
+        #expect(DefaultAppPermission.failure(error(-50)) == .other)
+        #expect(DefaultAppPermission.failure(CocoaError(.userCancelled)) == .declined)
+        #expect(DefaultAppPermission.failure(CocoaError(.fileReadUnknown)) == .other)
+    }
+
     private let now = Date(timeIntervalSinceReferenceDate: 800_000_000)
     private let day: TimeInterval = 24 * 60 * 60
 

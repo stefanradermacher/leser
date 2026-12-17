@@ -8,6 +8,10 @@ What changed in Leser from version to version. Deutsche Fassung: [CHANGELOG.md](
 
 **From the PDF to the LaTeX source.** A ⇧⌘-click or “Show Source” in the context menu opens that place in the source, in the right file and at the right line. The document has to be typeset with SyncTeX for this (option “-synctex=1”). Choose the editor in the settings under “LaTeX”: Visual Studio Code, PhpStorm, TextMate, BBEdit, or any other that opens files by an address.
 
+### Improved
+
+**Default app on macOS 15.** macOS 15 does not allow apps from the App Store to make themselves the default app. Instead of a button that has no effect there, the settings now describe how to do it in the Finder. Keeping the current app when macOS asks no longer leads to an error message.
+
 ## 1.1.2 – 26 October 2026
 
 ### Improved
