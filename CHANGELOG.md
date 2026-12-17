@@ -12,6 +12,8 @@ Was sich in Leser von Version zu Version geändert hat. English version: [CHANGE
 
 ### Verbessert
 
+**Lesezeichen überstehen neue Fassungen.** Wird ein PDF neu erzeugt, etwa von LaTeX, findet Leser deine Lesezeichen und die zuletzt gelesene Stelle an ihrem Text wieder, auch wenn Seiten dazugekommen oder weggefallen sind. Das klappt auch, wenn das Dokument dabei nicht geöffnet war, solange die Datei am selben Ort liegt.
+
 **Standard-App unter macOS 15.** macOS 15 erlaubt Apps aus dem App Store nicht, sich selbst zur Standard-App zu machen. Statt eines Knopfs, der dort nichts bewirkt, zeigen die Einstellungen jetzt, wie es im Finder geht. Wer in der Rückfrage von macOS die bisherige App behält, bekommt keine Fehlermeldung mehr.
 
 ## 1.1.2 – 26. Oktober 2026

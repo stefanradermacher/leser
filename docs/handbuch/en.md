@@ -87,7 +87,7 @@ Bookmarks keep places you want to come back to. They have an area of their own a
 
 A double-click or the return key renames a bookmark, the delete key removes it. Both are in the context menu as well. The divider to the outline can be moved; a double-click on it fits the height to the contents again.
 
-> Bookmarks belong to the document, not to its file name. They stay when you rename or move the file.
+> Bookmarks belong to the document, not to its file name. They stay when you rename or move the file. When the PDF is made anew in the same place, by LaTeX for instance, Leser finds them by their text, even if pages have shifted.
 
 # Links and References
 
@@ -225,6 +225,8 @@ Leser sends no data anywhere. There is no tracking, no analytics and no advertis
 - Size and position of the last window used
 - The place you last read, for up to 200 documents
 - Your bookmarks
+- A few lines of text at bookmarks and places read, to find them again in a new version
+- A checksum of the file’s location, to recognise a new version
 - Which file belongs to which title, for references to other documents
 - Folders you have given Leser access to for LaTeX sources
 

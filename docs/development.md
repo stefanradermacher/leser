@@ -117,6 +117,8 @@ Die Lesezeichen stehen in einem Bereich über der Gliederung und im Menü „Les
 
 Lesestelle und Lesezeichen hängen an der Kennung, die das erzeugende Programm ins PDF schreibt, nicht am Dateipfad: Umbenennen und Verschieben übersteht beides, und eine Kopie öffnet an derselben Stelle. PDFs ohne Kennung erkennt Leser an einer Prüfsumme ihres Inhalts.
 
+Ein neu erzeugtes PDF bekommt meist eine neue Kennung. Leser merkt sich deshalb zu jedem Speicherort (als Prüfsumme des Pfads) das letzte Dokument und zu jeder Stelle die fünf Textzeilen ab dort. Liegt am selben Ort ein Dokument mit anderer Kennung, übernimmt es Lesezeichen und Lesestelle der vorigen Fassung, aber nur, wenn mindestens die Hälfte des Textes einer Stelle darin vorkommt; sonst ist es ein anderes Dokument. Verglichen werden nur Buchstaben, weil sich Nummern und Umbrüche ändern. Die Fassung, in der ein Lesezeichen gesetzt wurde, behält es; Zwischenfassungen werden aufgeräumt.
+
 ## Links und Verweise
 
 Ruht der Mauszeiger kurz auf einem Link ins selbe Dokument, zeigt ein kleines Fenster die Zielstelle, ohne dass man die Seite verlässt.
@@ -218,6 +220,7 @@ Die Änderung selbst bestätigt macOS mit einer eigenen Rückfrage. Lässt macOS
 - `SplitView.swift`: geteilte Ansicht, aktive Ansicht, zweites Dokument; `SplitContainer` für die Teilung mit AppKit
 - `ViewerCommands.swift`: Menübefehle
 - `Bookmarks.swift`: Lesezeichen, ihre Liste in der Seitenleiste und das Fenster zum Anlegen
+- `TextAnchor.swift`: findet Stellen an ihrem Text in einer neuen Fassung wieder und merkt sich, welches Dokument wo lag
 - `DocumentKey.swift`: erkennt ein Dokument an seiner Kennung statt am Pfad, für Lesestelle und Lesezeichen
 - `DocumentSearch.swift`: hält die Suchen zweier Ansichten desselben Dokuments auseinander
 - `LinkPreview.swift`: Vorschau beim Zeigen auf Links und Verweise

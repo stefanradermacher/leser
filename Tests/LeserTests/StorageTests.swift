@@ -157,4 +157,143 @@ struct StorageTests {
             #expect(list.paneShare == nil)
         }
     }
+
+    // MARK: New versions of a document
+
+    private let versionKeys = ["bookmarks", "bookmarkPaneShares", "documentFiles", "readingPositions", "rememberPosition"]
+    private let chapters = [
+        "Am Anfang steht die Karte der Sterne", "Der Hafen liegt still im Morgenlicht",
+        "Hinter dem Turm beginnt der Wald", "Niemand kennt den Weg zur Quelle",
+    ]
+
+    private func version(_ texts: [String], id: UInt8) -> PDFDocument {
+        var pdf = TestPDF(texts: texts)
+        pdf.identifier = .bytes([id] + Array(UUID().uuidString.utf8))
+        return pdf.document()
+    }
+
+    private func list(_ document: PDFDocument) throws -> BookmarkList {
+        BookmarkList.list(for: try #require(DocumentKey.key(for: document, fileURL: nil)))
+    }
+
+    private func mark(_ document: PDFDocument, page: Int, file: URL) throws -> BookmarkList {
+        let list = try list(document), point = CGPoint(x: 0, y: 595)
+        let anchor = try #require(AnchorSearch(document).anchor(page: page, point: point))
+        list.add(name: "Stelle", page: page, point: point, anchor: anchor, file: file)
+        return list
+    }
+
+    private func anyFile() -> URL { URL(fileURLWithPath: "/tmp/LeserTests-\(UUID()).pdf") }
+
+    @Test func bookmarksFollowTheirTextInANewVersion() async throws {
+        try await keepingDefaults(versionKeys) {
+            let file = anyFile(), old = version(chapters, id: 1)
+            let before = try mark(old, page: 2, file: file)
+            let new = version(["Ein neues Vorwort", "Noch eine neue Seite"] + chapters, id: 2)
+            let after = try list(new)
+            await after.adapt(to: new, at: file)
+            #expect(after.items.map(\.page) == [4])
+            #expect(abs((after.items.first?.y ?? 0) - 595) < 3)
+            // The version the bookmark was set in keeps it.
+            #expect(before.items.map(\.page) == [2])
+        }
+    }
+
+    @Test func suggestedNameFollowsThePage() async throws {
+        try await keepingDefaults(versionKeys) {
+            let file = anyFile(), old = version(chapters, id: 1), list = try mark(old, page: 1, file: file)
+            list.rename(try #require(list.items.first?.id), to: Bookmark.pageName("2"))
+            let new = version(["Vorwort"] + chapters, id: 2), after = try self.list(new)
+            await after.adapt(to: new, at: file)
+            #expect(after.items.map(\.name) == [Bookmark.pageName("3")])
+            #expect(list.items.map(\.name) == [Bookmark.pageName("2")])
+        }
+    }
+
+    @Test func versionsInBetweenLeaveNothingBehind() async throws {
+        try await keepingDefaults(versionKeys) {
+            let file = anyFile()
+            _ = try mark(version(chapters, id: 1), page: 1, file: file)
+            let second = version(["Vorwort"] + chapters, id: 2), third = version(["Vorwort", "Dank"] + chapters, id: 3)
+            try await list(second).adapt(to: second, at: file)
+            try await list(third).adapt(to: third, at: file)
+            #expect(try list(second).items.isEmpty)
+            #expect(try list(third).items.map(\.page) == [3])
+        }
+    }
+
+    @Test func anotherDocumentAtTheSamePlaceGetsNoBookmarks() async throws {
+        try await keepingDefaults(versionKeys) {
+            let file = anyFile()
+            _ = try mark(version(chapters, id: 1), page: 1, file: file)
+            let other = version(["Rechnung über zwölf Stühle", "Zahlbar ohne Abzug"], id: 2)
+            try await list(other).adapt(to: other, at: file)
+            #expect(try list(other).items.isEmpty)
+            // The right document coming back at that place still finds them.
+            let back = version(["Vorwort"] + chapters, id: 3)
+            try await list(back).adapt(to: back, at: file)
+            #expect(try list(back).items.map(\.page) == [2])
+        }
+    }
+
+    @Test func twoViewsTakeBookmarksOverOnce() async throws {
+        try await keepingDefaults(versionKeys) {
+            let file = anyFile()
+            _ = try mark(version(chapters, id: 1), page: 3, file: file)
+            let new = version(["Vorwort"] + chapters, id: 2), after = try list(new)
+            async let first: Void = after.adapt(to: new, at: file)
+            async let second: Void = after.adapt(to: new, at: file)
+            _ = await (first, second)
+            #expect(after.items.map(\.page) == [4])
+        }
+    }
+
+    @Test func bookmarkWhoseTextIsGoneStays() async throws {
+        try await keepingDefaults(versionKeys) {
+            let file = anyFile(), old = version(chapters, id: 1)
+            let before = try mark(old, page: 1, file: file)
+            let new = version([chapters[0], "Alles anders geschrieben", chapters[2], chapters[3]], id: 2)
+            let after = try list(new)
+            BookmarkList.carryOver(from: before.key, to: after.key)
+            await after.adapt(to: new, at: file)
+            #expect(after.items.map(\.page) == [1])
+        }
+    }
+
+    @Test func bookmarksOfOlderVersionsGetTheirText() async throws {
+        try await keepingDefaults(versionKeys) {
+            // As stored before: without the field.
+            let json = #"{"id":"\#(UUID())","name":"Alt","page":1,"x":0,"y":595}"#
+            #expect(try JSONDecoder().decode(Bookmark.self, from: Data(json.utf8)).anchor == nil)
+            let document = version(chapters, id: 1), list = try list(document)
+            list.add(name: "Alt", page: 1, point: CGPoint(x: 0, y: 595))
+            await list.adapt(to: document, at: anyFile())
+            #expect(list.items.first?.anchor != nil)
+            #expect(list.items.first?.page == 1)
+        }
+    }
+
+    @Test func readingPositionGoesAlongToANewVersion() async throws {
+        try await keepingDefaults(versionKeys) {
+            UserDefaults.standard.set(true, forKey: Preferences.rememberPositionKey)
+            let file = anyFile(), old = version(chapters, id: 1)
+            let oldKey = try #require(DocumentKey.key(for: old, fileURL: nil))
+            let anchor = AnchorSearch(old).anchor(page: 2, point: CGPoint(x: 0, y: 595))
+            Preferences.setReadingPosition(.init(page: 2, x: 0, y: 595, date: .now, anchor: anchor), for: oldKey)
+            DocumentHistory.record(oldKey, inherited: false, for: file)
+
+            let new = ViewerModel(document: version(["Vorwort"] + chapters, id: 2), fileURL: file)
+            #expect(new.savedReadingPosition()?.page == 3)
+            let other = ViewerModel(document: version(["Rechnung", "Zahlbar ohne Abzug"], id: 3), fileURL: file)
+            #expect(other.savedReadingPosition() == nil)
+        }
+    }
+
+    @Test func noPathIsStored() async throws {
+        try await keepingDefaults(versionKeys) {
+            DocumentHistory.record("id:x:1", inherited: false, for: URL(fileURLWithPath: "/Users/jemand/Geheim.pdf"))
+            let data = try #require(UserDefaults.standard.data(forKey: DocumentHistory.storageKey))
+            #expect(!String(decoding: data, as: UTF8.self).contains("Geheim"))
+        }
+    }
 }

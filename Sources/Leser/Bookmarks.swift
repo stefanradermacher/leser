@@ -24,6 +24,14 @@ struct Bookmark: Codable, Identifiable, Hashable {
     /// Point on the page in PDF coordinates, shown at the top left when going there.
     var x: Double
     var y: Double
+    /// The text there, to find the place in a new version of the document. Missing where there
+    /// is no text, and in bookmarks of older versions until their document is opened again.
+    var anchor: TextAnchor?
+
+    /// The name suggested for a place without a heading.
+    static func pageName(_ label: String) -> String {
+        label.allSatisfy(\.isNumber) ? String(localized: "Seite \(label)") : label
+    }
 
     /// Order in the document: by page, and on a page from top to bottom.
     static func documentOrder(_ a: Bookmark, _ b: Bookmark) -> Bool {
@@ -67,6 +75,75 @@ final class BookmarkList {
         target.save()
     }
 
+    /// Brings the bookmarks in line with the document now opened. Those of the version that was
+    /// at the same place before are taken over, if their text is found in this one; all of them
+    /// move to where their text is now.
+    func adapt(to document: PDFDocument, at file: URL?) async {
+        let search = AnchorSearch(document)
+        let before = file.flatMap(DocumentHistory.entry(for:)).flatMap { $0.key == key ? nil : $0 }
+        var isNew = false
+        if let before {
+            let old = Self.list(for: before.key)
+            if items.isEmpty, !old.items.isEmpty {
+                var places: [Bookmark.ID: AnchorSearch.Place] = [:]
+                for item in old.items {
+                    if let anchor = item.anchor { places[item.id] = await search.placeInBackground(of: anchor, near: item.page) }
+                }
+                // Otherwise another document has taken the place of the old one. Its bookmarks
+                // wait there, in case it was only half finished.
+                guard !places.isEmpty else { return }
+                // Another view of the document may have taken them over meanwhile.
+                let present = Set(items.map(\.id))
+                items = (items + old.items.filter { !present.contains($0.id) }).sorted(by: Bookmark.documentOrder)
+                if paneShare == nil { setPaneShare(old.paneShare) }
+            }
+            // Taken over just now, or when the window loaded the new version.
+            isNew = !Set(items.map(\.id)).isDisjoint(with: old.items.map(\.id))
+            if before.inherited, !items.isEmpty || old.items.isEmpty, let file, !DocumentHistory.isElsewhere(before.key, than: file) {
+                old.removeAll()
+                Preferences.removeReadingPosition(for: before.key)
+            }
+        }
+
+        var moved = items
+        let names = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0.name) })
+        for index in moved.indices {
+            if let anchor = moved[index].anchor {
+                guard let place = await search.placeInBackground(of: anchor, near: moved[index].page) else { continue }
+                guard place.page != moved[index].page || abs(place.y - moved[index].y) > 2 || place.share < 1 else { continue }
+                // A name suggested from the page number goes along with it.
+                if moved[index].name == Bookmark.pageName("\(moved[index].page + 1)") {
+                    moved[index].name = Bookmark.pageName(document.page(at: place.page)?.label ?? "\(place.page + 1)")
+                }
+                moved[index].page = place.page
+                moved[index].y = place.y
+            }
+            moved[index].anchor = search.anchor(page: moved[index].page, point: CGPoint(x: moved[index].x, y: moved[index].y))
+                ?? moved[index].anchor
+        }
+        // Meanwhile bookmarks may have been added, renamed or removed.
+        let places = Dictionary(uniqueKeysWithValues: moved.map { ($0.id, $0) })
+        let adapted = items.map { item in
+            guard let place = places[item.id] else { return item }
+            var item = item
+            if item.name == names[item.id] { item.name = place.name }
+            (item.page, item.y, item.anchor) = (place.page, place.y, place.anchor)
+            return item
+        }.sorted(by: Bookmark.documentOrder)
+        if adapted != items || isNew {
+            items = adapted
+            save()
+        }
+        if let file, !items.isEmpty || before != nil { DocumentHistory.record(key, inherited: isNew, for: file) }
+    }
+
+    private func removeAll() {
+        guard !items.isEmpty else { return }
+        items = []
+        setPaneShare(nil)
+        save()
+    }
+
     let key: String
     private(set) var items: [Bookmark]
     /// Share of the sidebar the bookmarks take after the reader moved the divider; nil while
@@ -86,8 +163,9 @@ final class BookmarkList {
         UserDefaults.standard.set(all, forKey: Self.paneKey)
     }
 
-    func add(name: String, page: Int, point: CGPoint) {
-        items.append(Bookmark(name: name, page: page, x: point.x, y: point.y))
+    func add(name: String, page: Int, point: CGPoint, anchor: TextAnchor? = nil, file: URL? = nil) {
+        items.append(Bookmark(name: name, page: page, x: point.x, y: point.y, anchor: anchor))
+        if let file { DocumentHistory.record(key, inherited: false, for: file) }
         items.sort(by: Bookmark.documentOrder)
         save()
     }
@@ -115,6 +193,9 @@ final class BookmarkList {
     private static func storedPaneShares() -> [String: Double] {
         UserDefaults.standard.dictionary(forKey: paneKey) as? [String: Double] ?? [:]
     }
+
+    /// The documents that have bookmarks.
+    static func keys() -> Set<String> { Set(stored().keys) }
 
     private static func stored() -> [String: [Bookmark]] {
         guard let data = UserDefaults.standard.data(forKey: storageKey) else { return [:] }
@@ -261,7 +342,7 @@ struct AddBookmarkView: View {
     private func add() {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else { return }
-        draft.model.bookmarks?.add(name: name, page: draft.page, point: draft.point)
+        draft.model.addBookmark(name: name, page: draft.page, point: draft.point)
         BookmarkPreferences.reveal()
         close()
     }

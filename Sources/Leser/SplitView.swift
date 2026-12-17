@@ -131,7 +131,7 @@ final class ReaderState {
         guard let secondary, secondary.document === primary.document else { return nil }
         let snapshot = secondary.snapshot()
         return .init(page: snapshot.page, x: snapshot.point.x, y: snapshot.point.y,
-                     axis: axis.rawValue, secondaryActive: isSecondaryActive)
+                     axis: axis.rawValue, secondaryActive: isSecondaryActive, anchor: snapshot.anchor)
     }
 
     /// Opens the split again if the window was split when the document was last closed.

@@ -87,7 +87,7 @@ Lesezeichen merken sich Stellen, zu denen du zurückkehren willst. Sie stehen in
 
 Ein Doppelklick oder die Eingabetaste benennt ein Lesezeichen um, die Rückschritttaste löscht es. Beides geht auch über das Kontextmenü. Die Trennlinie zur Gliederung lässt sich verschieben; ein Doppelklick darauf passt die Höhe wieder dem Inhalt an.
 
-> Lesezeichen hängen am Dokument, nicht am Dateinamen. Sie bleiben erhalten, wenn du die Datei umbenennst oder verschiebst.
+> Lesezeichen hängen am Dokument, nicht am Dateinamen. Sie bleiben erhalten, wenn du die Datei umbenennst oder verschiebst. Wird das PDF am selben Ort neu erzeugt, etwa von LaTeX, findet Leser sie an ihrem Text wieder, auch wenn sich Seiten verschoben haben.
 
 # Links und Verweise
 
@@ -225,6 +225,8 @@ Leser übermittelt keine Daten. Es gibt kein Tracking, keine Analyse und keine W
 - Größe und Position des zuletzt benutzten Fensters
 - Die zuletzt gelesene Stelle für bis zu 200 Dokumente
 - Deine Lesezeichen
+- Einige Zeilen Text an Lesezeichen und gelesenen Stellen, um sie in einer neuen Fassung wiederzufinden
+- Eine Prüfsumme des Speicherorts, um eine neue Fassung zu erkennen
 - Welche Datei zu welchem Titel gehört, für Verweise auf andere Dokumente
 - Ordner, auf die du Leser für LaTeX-Quelltexte Zugriff gegeben hast
 

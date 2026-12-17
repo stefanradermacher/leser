@@ -12,6 +12,8 @@ What changed in Leser from version to version. Deutsche Fassung: [CHANGELOG.md](
 
 ### Improved
 
+**Bookmarks survive new versions.** When a PDF is made anew, by LaTeX for instance, Leser finds your bookmarks and the place you last read by their text, even if pages were added or removed. This also works if the document was not open at the time, as long as the file is in the same place.
+
 **Default app on macOS 15.** macOS 15 does not allow apps from the App Store to make themselves the default app. Instead of a button that has no effect there, the settings now describe how to do it in the Finder. Keeping the current app when macOS asks no longer leads to an error message.
 
 ## 1.1.2 – 26 October 2026

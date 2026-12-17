@@ -88,6 +88,8 @@ struct ViewSnapshot {
     var fitMode: FitMode
     var layout: PageLayout
     var searchText: String
+    /// The text at the place, to find it again in a new version of the document.
+    var anchor: TextAnchor?
 }
 
 /// State and actions for one document window.
@@ -142,6 +144,8 @@ final class ViewerModel {
     @ObservationIgnored private var didInitialLayout = false
     /// Identifies the document for its bookmarks and reading position, see `DocumentKey`.
     let documentKey: String?
+    @ObservationIgnored private lazy var anchors = AnchorSearch(document)
+    @ObservationIgnored private var didAdaptPosition = false
     /// Whether this view remembers the reading position: only the main view of a window does.
     @ObservationIgnored private let remembersPosition: Bool
     /// Path under which older versions stored the reading position, to take it over once.
@@ -400,10 +404,10 @@ final class ViewerModel {
         }
 
         if let restoring {
-            // After a reload: same place, even if the document got shorter.
-            let index = min(max(restoring.page, 0), pageCount - 1)
-            if let page = document.page(at: index) {
-                pdfView.go(to: PDFDestination(page: page, at: restoring.point))
+            // After a reload: same place, wherever it is now, even if the document got shorter.
+            let place = currentPlace(page: restoring.page, point: restoring.point, anchor: restoring.anchor)
+            if let page = document.page(at: min(max(place.page, 0), pageCount - 1)) {
+                pdfView.go(to: PDFDestination(page: page, at: place.point))
             }
         } else if let openingPage, let page = document.page(at: openingPage) {
             pdfView.go(to: page)
@@ -412,6 +416,9 @@ final class ViewerModel {
             pdfView.go(to: PDFDestination(page: page, at: CGPoint(x: saved.x, y: saved.y)))
         } else if let first = document.page(at: startPage) ?? document.page(at: 0) {
             pdfView.go(to: first)
+        }
+        if let bookmarks {
+            Task { [document, location] in await bookmarks.adapt(to: document, at: location) }
         }
         if let openingPlace {
             self.openingPlace = nil
@@ -434,14 +441,24 @@ final class ViewerModel {
     func snapshot() -> ViewSnapshot {
         let destination = pdfView.currentDestination
         let page = destination?.page.map { document.index(for: $0) } ?? pageIndex
+        let index = page == NSNotFound ? pageIndex : page, point = destination?.point ?? .zero
         return ViewSnapshot(
-            page: page == NSNotFound ? pageIndex : page,
-            point: destination?.point ?? .zero,
+            page: index,
+            point: point,
             scale: pdfView.scaleFactor,
             fitMode: fitMode,
             layout: pageLayout,
-            searchText: searchText
+            searchText: searchText,
+            anchor: anchors.anchor(page: index, point: point)
         )
+    }
+
+    /// Where a remembered place is in this version of the document.
+    private func currentPlace(page: Int, point: CGPoint, anchor: TextAnchor?) -> (page: Int, point: CGPoint) {
+        guard let anchor, let place = anchors.place(of: anchor, near: page) else { return (page, point) }
+        // Small differences come from measuring, not from the document.
+        if place.page == page, abs(place.y - point.y) < 2 { return (page, point) }
+        return (place.page, CGPoint(x: point.x, y: place.y))
     }
 
     // MARK: - Printing
@@ -469,7 +486,31 @@ final class ViewerModel {
     /// The stored reading position, if this view remembers one.
     func savedReadingPosition() -> Preferences.ReadingPosition? {
         guard Preferences.rememberPosition, remembersPosition, let documentKey else { return nil }
+        if !didAdaptPosition {
+            didAdaptPosition = true
+            adaptReadingPosition(to: documentKey)
+        }
         return Preferences.readingPosition(for: documentKey, legacyPath: legacyPath)
+    }
+
+    /// Moves the stored position to where its text is now. A version of the document seen for
+    /// the first time takes over the position of the one that was at the same place before.
+    private func adaptReadingPosition(to key: String) {
+        let own = Preferences.readingPosition(for: key, legacyPath: legacyPath)
+        let before = location.flatMap(DocumentHistory.entry(for:))?.key
+        guard var position = own ?? before.flatMap({ Preferences.readingPosition(for: $0, legacyPath: nil) }) else { return }
+        if own == nil {
+            // Without its text in it, this is another document.
+            guard let anchor = position.anchor, anchors.place(of: anchor, near: position.page) != nil else { return }
+        }
+        let place = currentPlace(page: position.page, point: CGPoint(x: position.x, y: position.y), anchor: position.anchor)
+        (position.page, position.y) = (place.page, place.point.y)
+        if var split = position.split {
+            let place = currentPlace(page: split.page, point: CGPoint(x: split.x, y: split.y), anchor: split.anchor)
+            (split.page, split.y) = (place.page, place.point.y)
+            position.split = split
+        }
+        Preferences.setReadingPosition(position, for: key)
     }
 
     func saveReadingPosition() {
@@ -480,9 +521,14 @@ final class ViewerModel {
         let index = document.index(for: page)
         guard index != NSNotFound else { return }
         Preferences.setReadingPosition(
-            .init(page: index, x: destination.point.x, y: destination.point.y, date: .now, split: splitPosition?()),
+            .init(page: index, x: destination.point.x, y: destination.point.y, date: .now, split: splitPosition?(),
+                  anchor: anchors.anchor(page: index, point: destination.point)),
             for: documentKey
         )
+        // Bookmarks may still have to come from the version before; they record it themselves.
+        if let location, DocumentHistory.entry(for: location) == nil {
+            DocumentHistory.record(documentKey, inherited: false, for: location)
+        }
     }
 
     private func scaleDidChange() {
@@ -566,10 +612,15 @@ final class ViewerModel {
         pdfView.go(to: PDFDestination(page: page, at: CGPoint(x: bookmark.x, y: bookmark.y)))
     }
 
+    func addBookmark(name: String, page: Int, point: CGPoint) {
+        bookmarks?.add(name: name, page: page, point: point,
+                       anchor: AnchorSearch(document).anchor(page: page, point: point), file: location)
+    }
+
     /// Adds the place an outline entry points to, under the entry's name.
     func addBookmark(for node: OutlineNode) {
-        guard let page = node.pageIndex, let bookmarks else { return }
-        bookmarks.add(name: node.title, page: page, point: node.point ?? topOfPage(page))
+        guard let page = node.pageIndex, bookmarks != nil else { return }
+        addBookmark(name: node.title, page: page, point: node.point ?? topOfPage(page))
         BookmarkPreferences.reveal()
     }
 
@@ -603,9 +654,7 @@ final class ViewerModel {
         let current = entries.last(where: isBefore)
         let onPage = entries.filter { $0.pageIndex == page }
 
-        let pageName = pageLabels[page].allSatisfy(\.isNumber)
-            ? String(localized: "Seite \(pageLabels[page])")
-            : pageLabels[page]
+        let pageName = Bookmark.pageName(pageLabels[page])
         var names: [String] = []
         for name in [current?.title] + onPage.map(\.title) + [pageName] {
             if let name, !names.contains(name) { names.append(name) }

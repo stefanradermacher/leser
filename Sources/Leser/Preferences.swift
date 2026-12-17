@@ -98,6 +98,8 @@ enum Preferences {
         /// The second view, if the window was split showing the same document. Missing in
         /// positions stored by older versions, which decode as not split.
         var split: SplitPosition?
+        /// The text there, to find the place in a new version of the document.
+        var anchor: TextAnchor?
     }
 
     struct SplitPosition: Codable {
@@ -106,6 +108,7 @@ enum Preferences {
         var y: Double
         var axis: String
         var secondaryActive: Bool
+        var anchor: TextAnchor?
     }
 
     private static let maxStoredPositions = 200
@@ -139,8 +142,16 @@ enum Preferences {
         }
     }
 
+    static func removeReadingPosition(for key: String) {
+        var all = positions()
+        if all.removeValue(forKey: key) != nil { store(all) }
+    }
+
+    @MainActor
     static func forgetReadingPositions() {
         UserDefaults.standard.removeObject(forKey: positionsKey)
+        let bookmarked = BookmarkList.keys()
+        DocumentHistory.forget { !bookmarked.contains($0) }
     }
 
     private static func positions() -> [String: ReadingPosition] {

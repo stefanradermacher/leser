@@ -19,6 +19,9 @@ Auf deinem Mac merkt sich Leser, damit es beim nächsten Start dort weitermacht,
 - deine Einstellungen (Anzeige, Zoom, Seitenleiste und weitere Optionen)
 - Größe und Position des zuletzt benutzten Fensters
 - die zuletzt gelesene Stelle für bis zu 200 Dokumente, gespeichert als Dateipfad mit Seitenzahl
+- deine Lesezeichen
+- einige Zeilen Text an Lesezeichen und gelesenen Stellen, um sie in einer neuen Fassung des Dokuments wiederzufinden
+- eine Prüfsumme des Speicherorts eines Dokuments, um eine neue Fassung zu erkennen
 - Ordner, auf die du Leser für LaTeX-Quelltexte Zugriff gegeben hast
 - wenige Zählwerte für die gelegentliche Frage, ob Leser die Standard-App für PDFs werden soll
 
