@@ -119,7 +119,7 @@ final class OtherDocuments {
     // MARK: Pages
 
     /// A page as a reference gives it.
-    enum Page {
+    enum Page: Equatable {
         /// The number of the page, as printed on it or as its page label.
         case number(Int)
         /// The position of the page in the file, as a link into the file gives it.
@@ -149,9 +149,11 @@ final class OtherDocuments {
 
     /// Opens the page a reference into another document gives. An unknown title is assigned to a
     /// file first, chosen by the user, starting in `folder`, where a linked file is likely.
-    func follow(title: String, page: Page, folder: URL? = nil, from state: ReaderState) {
+    /// It opens where the settings say, unless `opening` tells otherwise.
+    func follow(title: String, page: Page, folder: URL? = nil, from state: ReaderState,
+                opening: OtherDocumentOpening? = nil) {
         if file(for: title) != nil {
-            open(title: title, page: page, from: state)
+            open(title: title, page: page, from: state, opening: opening)
             return
         }
         let panel = NSOpenPanel()
@@ -164,7 +166,7 @@ final class OtherDocuments {
             MainActor.assumeIsolated {
                 guard let self, let state else { return }
                 self.assign(url, to: title)
-                self.open(title: title, page: page, from: state)
+                self.open(title: title, page: page, from: state, opening: opening)
             }
         }
         if let window = state.primary.pdfView.window {
@@ -174,7 +176,7 @@ final class OtherDocuments {
         }
     }
 
-    private func open(title: String, page pointer: Page, from state: ReaderState) {
+    private func open(title: String, page pointer: Page, from state: ReaderState, opening: OtherDocumentOpening?) {
         guard let page = page(pointer, of: title) else {
             let alert = NSAlert()
             alert.messageText = String(localized: "„\(title)“ konnte nicht geöffnet werden.")
@@ -186,7 +188,7 @@ final class OtherDocuments {
             }
             return
         }
-        switch OtherDocumentOpening.current {
+        switch opening ?? .current {
         case .tab:
             DocumentTabs.open(page.url, at: page.index, nextTo: state.primary.pdfView.window)
         case .split:

@@ -175,4 +175,114 @@ struct ViewerTests {
             #expect(PrintOptions.autoRotate)
         }
     }
+
+    // MARK: Opening links in split view
+
+    /// Six pages; the first one refers to page 5 in its text and has a link to a place on page 4.
+    private func linking() -> PDFDocument {
+        let document = TestPDF(texts: ["Mehr dazu auf Seite 5. Zur Abbildung.", "Zwei", "Drei", "Vier", "Fünf", "Sechs"]).document()
+        let page = document.page(at: 0)!, text = document.findString("Abbildung", withOptions: [])[0]
+        let link = PDFAnnotation(bounds: text.bounds(for: page), forType: .link, withProperties: nil)
+        link.destination = PDFDestination(page: document.page(at: 3)!, at: CGPoint(x: kPDFDestinationUnspecifiedValue, y: 300))
+        page.addAnnotation(link)
+        return document
+    }
+
+    private func point(of text: String, in model: ViewerModel) -> NSPoint {
+        let page = model.document.page(at: 0)!
+        let bounds = model.document.findString(text, withOptions: [])[0].bounds(for: page)
+        return model.pdfView.convert(CGPoint(x: bounds.midX, y: bounds.midY), from: page)
+    }
+
+    private func menu(at point: NSPoint, in model: ViewerModel, _ window: NSWindow) throws -> NSMenu {
+        let event = try #require(NSEvent.mouseEvent(
+            with: .rightMouseDown, location: model.pdfView.convert(point, to: nil), modifierFlags: [], timestamp: 0,
+            windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1))
+        return try #require(model.pdfView.menu(for: event))
+    }
+
+    @Test func linksAndPageReferencesOfferSplitView() async throws {
+        let model = ViewerModel(document: linking(), fileURL: nil)
+        let state = ReaderState(primary: model, fileURL: nil), window = await show(model)
+        defer { window.close() }
+        let title = String(localized: "In geteilter Ansicht öffnen")
+
+        #expect(model.pdfView.linkTarget(at: point(of: "Seite 5", in: model)) == .page(4, point: nil))
+        guard case .page(3, let place?) = model.pdfView.linkTarget(at: point(of: "Abbildung", in: model))
+        else { Issue.record("Link nicht erkannt"); return }
+        #expect(place.y == 300 && place.x == 0)
+
+        #expect(try menu(at: point(of: "Mehr dazu", in: model), in: model, window).item(withTitle: title) == nil)
+        let item = try #require(try menu(at: point(of: "Seite 5", in: model), in: model, window).item(withTitle: title))
+        #expect(!state.isSplit)
+        _ = NSApp.sendAction(try #require(item.action), to: item.target, from: item)
+        let second = try #require(state.secondary)
+        let other = await show(second)
+        defer { other.close() }
+        #expect(await eventually { second.pageIndex == 4 })
+        #expect(model.pageIndex == 0)
+    }
+
+    @Test func linkGoesToItsPlaceInTheOtherHalf() async throws {
+        let model = ViewerModel(document: linking(), fileURL: nil)
+        let state = ReaderState(primary: model, fileURL: nil), window = await show(model)
+        defer { window.close() }
+        state.openInOtherHalf(.page(3, point: CGPoint(x: 0, y: 300)), from: model)
+        let second = try #require(state.secondary), other = await show(second)
+        defer { other.close() }
+        #expect(await eventually { second.snapshot().page == 3 })
+        #expect(abs(second.snapshot().point.y - 300) < 5)
+
+        // Split already: the same half is used again, and from there the first one.
+        state.openInOtherHalf(.page(1, point: nil), from: model)
+        #expect(state.secondary === second)
+        #expect(await eventually { second.pageIndex == 1 })
+        #expect(model.pageIndex == 0)
+        state.openInOtherHalf(.page(2, point: nil), from: second)
+        #expect(await eventually { model.pageIndex == 2 })
+        #expect(second.pageIndex == 1)
+    }
+
+    @Test func contextMenuBelongsToTheHalfClicked() async throws {
+        let model = ViewerModel(document: linking(), fileURL: nil)
+        let state = ReaderState(primary: model, fileURL: nil), window = await show(model)
+        defer { window.close() }
+        state.splitSameDocument()
+        let second = try #require(state.secondary), content = try #require(window.contentView)
+        window.setContentSize(NSSize(width: 1200, height: 800))
+        model.pdfView.frame = NSRect(x: 0, y: 0, width: 600, height: 760)
+        second.pdfView.frame = NSRect(x: 600, y: 0, width: 600, height: 760)
+        content.addSubview(second.pdfView)
+        second.performInitialLayoutIfReady()
+        // PDFKit keeps one view per page: the one that showed it last.
+        model.goToPage(0)
+        second.goToPage(0)
+        try await Task.sleep(for: .milliseconds(300))
+
+        // As AppKit does it: the view under the pointer is asked, one of PDFKit's own.
+        let point = model.pdfView.convert(point(of: "Seite 5", in: model), to: nil)
+        let frame = try #require(content.superview)
+        let hit = try #require(content.hitTest(frame.convert(point, from: nil)))
+        let event = try #require(NSEvent.mouseEvent(
+            with: .rightMouseDown, location: point, modifierFlags: [], timestamp: 0, windowNumber: window.windowNumber,
+            context: nil, eventNumber: 0, clickCount: 1, pressure: 1))
+        let menu = try #require(hit.menu(for: event))
+        #expect(menu.item(withTitle: String(localized: "In geteilter Ansicht öffnen")) != nil)
+        let add = try #require(menu.item(withTitle: String(localized: "Lesezeichen hinzufügen …")))
+        _ = NSApp.sendAction(try #require(add.action), to: add.target, from: add)
+        #expect(state.bookmarkDraft?.page == 0)
+    }
+
+    @Test func anotherDocumentInTheSecondHalf() async throws {
+        let model = ViewerModel(document: linking(), fileURL: nil), state = ReaderState(primary: model, fileURL: nil)
+        state.showInSecondView(TestPDF(texts: ["Anderes", "Dokument"]).write(), at: 1)
+        let guest = try #require(state.secondary)
+        // The window's own document cannot give way to the guest.
+        #expect(!state.canOpenInOtherHalf(.page(0, point: nil), from: guest))
+        #expect(!state.canOpenInOtherHalf(.document(title: "Atlas", page: .number(3)), from: guest))
+        state.openInOtherHalf(.page(4, point: nil), from: model)
+        #expect(state.secondary !== guest)
+        #expect(state.secondary?.document === model.document)
+        state.closeSplit()
+    }
 }

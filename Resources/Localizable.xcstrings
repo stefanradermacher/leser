@@ -1165,6 +1165,17 @@
         }
       }
     },
+    "In geteilter Ansicht öffnen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Split View"
+          }
+        }
+      }
+    },
     "Ja": {
       "extractionState": "manual",
       "localizations": {

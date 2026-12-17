@@ -10,11 +10,17 @@ Was sich in Leser von Version zu Version geändert hat. English version: [CHANGE
 
 **Vom Editor ins PDF.** Dein Editor zeigt die Zeile, in der du schreibst, in Leser, und Leser hebt sie kurz hervor. Was dafür in Bleistift, Visual Studio Code, IntelliJ IDEA, PyCharm, PhpStorm, TextMate, BBEdit oder einem anderen Editor einzutragen ist, steht zum Kopieren in den Einstellungen unter „LaTeX“. Anleitungen für Skim gelten genauso.
 
+**Verweise in geteilter Ansicht öffnen.** Ein Rechtsklick auf einen Link oder eine Seitenangabe bietet jetzt „In geteilter Ansicht öffnen“. Das Ziel erscheint in der anderen Hälfte des Fensters, und der Text, in dem du gerade liest, bleibt stehen.
+
 ### Verbessert
 
 **Lesezeichen überstehen neue Fassungen.** Wird ein PDF neu erzeugt, etwa von LaTeX, findet Leser deine Lesezeichen und die zuletzt gelesene Stelle an ihrem Text wieder, auch wenn Seiten dazugekommen oder weggefallen sind. Das klappt auch, wenn das Dokument dabei nicht geöffnet war, solange die Datei am selben Ort liegt.
 
 **Standard-App unter macOS 15.** macOS 15 erlaubt Apps aus dem App Store nicht, sich selbst zur Standard-App zu machen. Statt eines Knopfs, der dort nichts bewirkt, zeigen die Einstellungen jetzt, wie es im Finder geht. Wer in der Rückfrage von macOS die bisherige App behält, bekommt keine Fehlermeldung mehr.
+
+### Behoben
+
+- Zeigten beide Hälften der geteilten Ansicht dasselbe Dokument, gehörte das Kontextmenü immer zur zweiten. „Lesezeichen hinzufügen …“ merkte sich dann nach einem Rechtsklick in die erste Hälfte die falsche Stelle.
 
 ## 1.1.2 – 26. Oktober 2026
 

@@ -73,6 +73,13 @@ struct OutlineNode: Identifiable {
     let children: [OutlineNode]
 }
 
+/// Where a link or a page reference leads.
+enum LinkTarget: Equatable {
+    /// A page of the same document and the place on it, if the link names one.
+    case page(Int, point: CGPoint?)
+    case document(title: String, page: OtherDocuments.Page)
+}
+
 struct SearchMatch: Identifiable {
     let id: Int
     let selection: PDFSelection
@@ -155,6 +162,8 @@ final class ViewerModel {
     @ObservationIgnored nonisolated(unsafe) private var observers: [NSObjectProtocol] = []
     /// Page shown first when no reading position is remembered.
     @ObservationIgnored private let startPage: Int
+    /// Where on that page, for a view opened from a link; its top if nil.
+    @ObservationIgnored private let startPoint: CGPoint?
     /// Page shown first instead of the remembered reading position, for a document opened
     /// from a reference into it.
     @ObservationIgnored private var openingPage: Int?
@@ -177,6 +186,7 @@ final class ViewerModel {
         displayName: String? = nil,
         location: URL? = nil,
         startPage: Int = 0,
+        startPoint: CGPoint? = nil,
         restoring: ViewSnapshot? = nil
     ) {
         self.document = document
@@ -188,6 +198,7 @@ final class ViewerModel {
         self.displayName = displayName ?? fileURL?.lastPathComponent ?? document.documentURL?.lastPathComponent ?? String(localized: "Dokument")
         self.location = location ?? fileURL ?? document.documentURL
         self.startPage = startPage
+        self.startPoint = startPoint
         self.restoring = restoring
         openingPage = DocumentTabs.takePendingPage(for: fileURL)
         openingPlace = SourcePlaces.recent(for: fileURL)
@@ -268,6 +279,12 @@ final class ViewerModel {
     func goToPage(_ index: Int) {
         guard let page = document.page(at: min(max(index, 0), pageCount - 1)) else { return }
         pdfView.go(to: page)
+    }
+
+    /// Goes to a place on a page, or to its top if no place is given.
+    func goToPage(_ index: Int, at point: CGPoint?) {
+        guard let point, let page = document.page(at: index) else { return goToPage(index) }
+        pdfView.go(to: PDFDestination(page: page, at: point))
     }
 
     func nextPage() { pdfView.goToNextPage(nil) }
@@ -415,7 +432,11 @@ final class ViewerModel {
            let page = document.page(at: saved.page) {
             pdfView.go(to: PDFDestination(page: page, at: CGPoint(x: saved.x, y: saved.y)))
         } else if let first = document.page(at: startPage) ?? document.page(at: 0) {
-            pdfView.go(to: first)
+            if let startPoint {
+                pdfView.go(to: PDFDestination(page: first, at: startPoint))
+            } else {
+                pdfView.go(to: first)
+            }
         }
         if let bookmarks {
             Task { [document, location] in await bookmarks.adapt(to: document, at: location) }
@@ -889,6 +910,9 @@ final class ReaderPDFView: PDFView {
     var onAttach: (() -> Void)?
     /// Called to add a bookmark at a point on a page (page index, point in page coordinates).
     var onAddBookmark: ((Int, CGPoint) -> Void)?
+    /// Whether the window can show where a link leads in the half the link is not in.
+    var canOpenInSplit: ((LinkTarget) -> Bool)?
+    var onOpenInSplit: ((LinkTarget) -> Void)?
     /// Called to follow a reference into another document (its title, or the name of the file a
     /// link leads to, and the page).
     var onOpenDocument: ((String, OtherDocuments.Page) -> Void)?
@@ -930,6 +954,32 @@ final class ReaderPDFView: PDFView {
     private var clickedReference: (page: PDFPage, reference: PageReferences.Reference)?
 
     /// The page reference in the text at a point of the view.
+    /// Where the link or reference at a point of the view leads, if into a document.
+    func linkTarget(at location: NSPoint) -> LinkTarget? {
+        if let remote = remoteLink(at: location) { return .document(title: remote.file, page: .index(remote.page)) }
+        if let document, let page = page(for: location, nearest: false),
+           let link = page.annotation(at: convert(location, to: page)), link.type == "Link" {
+            guard let destination = link.destination ?? (link.action as? PDFActionGoTo)?.destination,
+                  let target = destination.page, target.document === document
+            else { return nil }
+            return .page(document.index(for: target), point: Self.point(of: destination, on: target))
+        }
+        switch pageReference(at: location)?.reference.target {
+        case .page(let index): return .page(index, point: nil)
+        case .document(let title, let number): return .document(title: title, page: .number(number))
+        case nil: return nil
+        }
+    }
+
+    /// The place a destination names. A part left open is filled in, as PDFKit does not go to
+    /// destinations without it; nil if the height is open, which means the top of the page.
+    private static func point(of destination: PDFDestination, on page: PDFPage) -> CGPoint? {
+        let unspecified = CGFloat(kPDFDestinationUnspecifiedValue), point = destination.point
+        guard point.y != unspecified, point.y.isFinite else { return nil }
+        let x = point.x == unspecified || !point.x.isFinite ? page.bounds(for: .cropBox).minX : point.x
+        return CGPoint(x: x, y: point.y)
+    }
+
     func pageReference(at location: NSPoint) -> (page: PDFPage, reference: PageReferences.Reference)? {
         guard let document, let page = page(for: location, nearest: false) else { return nil }
         if pageReferences?.document !== document || pageReferences?.assignmentsRevision != OtherDocuments.revision {
@@ -1191,10 +1241,29 @@ final class ReaderPDFView: PDFView {
         if direction < 0 { goBack(nil) } else { goForward(nil) }
     }
 
+    /// The view an event is in. When two views show the same document, PDFKit asks the one
+    /// opened last for the context menu, whichever was clicked.
+    private func viewClicked(by event: NSEvent) -> ReaderPDFView? {
+        guard let window, let content = window.contentView,
+              !bounds.contains(convert(event.locationInWindow, from: nil)) else { return nil }
+        let point = content.superview?.convert(event.locationInWindow, from: nil) ?? event.locationInWindow
+        var view = content.hitTest(point)
+        while let current = view, !(current is ReaderPDFView) { view = current.superview }
+        return view as? ReaderPDFView
+    }
+
     /// PDFKit's context menu, with the picture clicked at and a bookmark for the place.
     override func menu(for event: NSEvent) -> NSMenu? {
+        if let clicked = viewClicked(by: event), clicked !== self { return clicked.menu(for: event) }
         let menu = super.menu(for: event) ?? NSMenu()
         let location = convert(event.locationInWindow, from: nil)
+        linkPreview.close()
+        if let target = linkTarget(at: location), canOpenInSplit?(target) == true {
+            menu.insertItem(ActionMenuItem(String(localized: "In geteilter Ansicht öffnen")) { [weak self] in
+                self?.onOpenInSplit?(target)
+            }, at: 0)
+            if menu.items.count > 1 { menu.insertItem(.separator(), at: 1) }
+        }
         addImageItems(to: menu, at: location)
         guard onAddBookmark != nil, let document,
               let page = page(for: location, nearest: true)

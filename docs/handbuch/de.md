@@ -91,7 +91,7 @@ Ein Doppelklick oder die Eingabetaste benennt ein Lesezeichen um, die Rückschri
 
 # Links und Verweise
 
-Ruht der Mauszeiger auf einem Link, zeigt Leser nach einem kurzen Moment, wohin er führt, ohne dass du die Seite verlässt. Ein Klick springt hin, „Zurück“ wieder zur Stelle davor.
+Ruht der Mauszeiger auf einem Link, zeigt Leser nach einem kurzen Moment, wohin er führt, ohne dass du die Seite verlässt. Ein Klick springt hin, „Zurück“ wieder zur Stelle davor. Mit einem Rechtsklick und „In geteilter Ansicht öffnen“ erscheint das Ziel in der anderen Hälfte des Fensters, und der Text bleibt stehen.
 
 ![Die Vorschau einer Seitenangabe, ohne die Seite zu verlassen](docs/screenshots/3-vorschau.png)
 

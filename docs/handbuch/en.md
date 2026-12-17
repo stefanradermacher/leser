@@ -91,7 +91,7 @@ A double-click or the return key renames a bookmark, the delete key removes it. 
 
 # Links and References
 
-When the pointer rests on a link, Leser shows after a moment where it leads, without leaving the page. A click jumps there, “Back” returns to where you were.
+When the pointer rests on a link, Leser shows after a moment where it leads, without leaving the page. A click jumps there, “Back” returns to where you were. With a right-click and “Open in Split View” the target appears in the other half of the window, and the text stays where it is.
 
 ![The preview of a page reference, without leaving the page](docs/screenshots/en/3-preview.png)
 

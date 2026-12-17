@@ -10,11 +10,17 @@ What changed in Leser from version to version. Deutsche Fassung: [CHANGELOG.md](
 
 **From the editor to the PDF.** Your editor displays the line you are writing in Leser, and Leser highlights it for a moment. What to enter for this in Bleistift, Visual Studio Code, IntelliJ IDEA, PyCharm, PhpStorm, TextMate, BBEdit, or another editor is in the settings under “LaTeX”, ready to copy. Instructions for Skim apply as well.
 
+**Open references in split view.** A right-click on a link or page reference now offers “Open in Split View”. The target appears in the other half of the window, and the text you are reading stays where it is.
+
 ### Improved
 
 **Bookmarks survive new versions.** When a PDF is made anew, by LaTeX for instance, Leser finds your bookmarks and the place you last read by their text, even if pages were added or removed. This also works if the document was not open at the time, as long as the file is in the same place.
 
 **Default app on macOS 15.** macOS 15 does not allow apps from the App Store to make themselves the default app. Instead of a button that has no effect there, the settings now describe how to do it in the Finder. Keeping the current app when macOS asks no longer leads to an error message.
+
+### Fixed
+
+- When both halves of the split view showed the same document, the context menu always belonged to the second one. After a right-click in the first half, “Add Bookmark …” then kept the wrong place.
 
 ## 1.1.2 – 26 October 2026
 

@@ -127,6 +127,8 @@ Ruht der Mauszeiger kurz auf einem Link ins selbe Dokument, zeigt ein kleines Fe
 
 **Verweise auf andere Dokumente** wie „(Atlas der Sterne, S. 42)“ oder ein kursiver Titel mit Seitenzahl öffnen das genannte Dokument an der Seite, je nach Einstellung in einem neuen Tab oder in der zweiten Ansicht. Beim ersten Klick fragt Leser, welche Datei zu dem Titel gehört, und merkt sie sich mit einem Security-Scoped Bookmark für alle Dokumente; danach zeigt auch hier die Vorschau die Zielseite. Echte PDF-Links in andere Dateien laufen genauso, mit dem Dateinamen als Titel. Ist das Dokument schon offen, springt Leser dort hin.
 
+**In geteilter Ansicht öffnen** im Kontextmenü eines Links oder Verweises zeigt das Ziel in der Hälfte, in der der Link nicht steht, und teilt das Fenster bei Bedarf. Zeigt die zweite Hälfte ein anderes Dokument, wird es dabei ersetzt. Die erste Hälfte behält immer das Dokument des Fensters; führt ein Link aus der zweiten Hälfte in ein anderes Dokument als dieses, fehlt der Befehl.
+
 Nach jedem Sprung führt **Gehe zu → Zurück** (⌘[) zurück, ebenso die Seitentasten einer Maus oder eine Wischbewegung.
 
 ## Kopieren und Drucken

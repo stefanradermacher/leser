@@ -201,6 +201,37 @@ final class ReaderState {
         ))
     }
 
+    /// Whether the half a link is not in can show where it leads. The first half always keeps
+    /// the window's document, so it cannot take in another one.
+    func canOpenInOtherHalf(_ target: LinkTarget, from model: ViewerModel) -> Bool {
+        if model === primary { return true }
+        guard case .page = target else { return false }
+        return model.document === primary.document
+    }
+
+    /// Shows where a link leads in the half it is not in, splitting the window if needed. The
+    /// half with the link stays where it is.
+    func openInOtherHalf(_ target: LinkTarget, from model: ViewerModel) {
+        guard canOpenInOtherHalf(target, from: model) else { return }
+        switch target {
+        case .document(let title, let page):
+            OtherDocuments.shared.follow(title: title, page: page, folder: model.location?.deletingLastPathComponent(),
+                                         from: self, opening: .split)
+        case .page(let index, let point):
+            let other = model === primary ? secondary : primary
+            if let other, other.document === model.document {
+                other.goToPage(index, at: point)
+                activate(other)
+                other.focusDocument()
+            } else {
+                showSecondary(ViewerModel(
+                    document: primary.document, fileURL: nil, displayName: primary.displayName,
+                    location: primary.location, startPage: index, startPoint: point
+                ))
+            }
+        }
+    }
+
     func closeSplit() {
         pendingFocus = nil
         secondary?.stop()
@@ -421,6 +452,14 @@ final class ReaderState {
             guard let self else { return }
             OtherDocuments.shared.follow(title: title, page: page,
                                      folder: model?.location?.deletingLastPathComponent(), from: self)
+        }
+        model.pdfView.canOpenInSplit = { [weak self, weak model] target in
+            guard let self, let model else { return false }
+            return self.canOpenInOtherHalf(target, from: model)
+        }
+        model.pdfView.onOpenInSplit = { [weak self, weak model] target in
+            guard let self, let model else { return }
+            self.openInOtherHalf(target, from: model)
         }
         model.pdfView.canShowSource = { [weak model] in SourceJump.isAvailable(for: model?.location) }
         model.pdfView.onShowSource = { [weak model] page, place in
