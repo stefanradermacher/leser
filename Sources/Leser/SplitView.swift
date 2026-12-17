@@ -101,10 +101,13 @@ final class ReaderState {
     /// The windows' states, to find the window showing a file.
     private static let all = NSHashTable<ReaderState>.weakObjects()
 
-    /// The state of the window whose main view shows a file.
+    /// The state of the window whose main view shows a file. SwiftUI may create further states
+    /// for a window that it never uses; those have no view in a window.
     static func open(for url: URL) -> ReaderState? {
-        let path = url.standardizedFileURL.path
-        return all.allObjects.first { $0.primaryURL?.standardizedFileURL.path == path }
+        let key = SourcePlaces.key(url.path)
+        return all.allObjects.first {
+            $0.primary.pdfView.window != nil && $0.primaryURL.map { SourcePlaces.key($0.path) } == key
+        }
     }
 
     init(primary: ViewerModel, fileURL: URL?) {

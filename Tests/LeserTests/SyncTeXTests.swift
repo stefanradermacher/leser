@@ -250,4 +250,51 @@ struct SyncTeXTests {
         // Never into the web: the path of the file is nobody's business.
         #expect(address("https://example.com/?f={datei}") == nil)
     }
+
+    // MARK: From the editor to the PDF
+
+    @Test func placesFromAnEditor() throws {
+        let url = try #require(URL(string: "leser://show?file=%2f%c3%9cber%20B%26b.pdf&page=5&x=100&y=500.5&width=200&height=10.5"))
+        let place = try #require(SourcePlace(url))
+        #expect(place.path == "/Über B&b.pdf")
+        #expect(place.page == 4)
+        #expect(place.rect == CGRect(x: 100, y: 490, width: 200, height: 10.5))
+        let page = PDFPage()
+        page.setBounds(CGRect(x: 10, y: 20, width: 600, height: 800), for: .mediaBox)
+        #expect(place.rect(on: page) == CGRect(x: 110, y: 319.5, width: 200, height: 10.5))
+    }
+
+    @Test func incompletePlacesAreIgnored() {
+        for address in ["leser://show", "leser://open?file=/a.pdf&page=1&x=1&y=1&width=1&height=1",
+                        "leser://show?file=a.pdf&page=1&x=1&y=1&width=1&height=1",
+                        "leser://show?file=/a.pdf&page=0&x=1&y=1&width=1&height=1",
+                        "leser://show?file=/a.pdf&page=1&x=nan&y=1&width=1&height=1",
+                        "leser://show?file=/a.pdf&page=1&x=1&y=1&width=-1&height=1",
+                        "https://show?file=/a.pdf&page=1&x=1&y=1&width=1&height=1"] {
+            #expect(URL(string: address).flatMap(SourcePlace.init) == nil, "\(address)")
+        }
+    }
+
+    @Test @MainActor func aPlaceWaitsForItsDocument() throws {
+        let place = try #require(URL(string: "leser://show?file=/tmp/B%c3%a4ume.pdf&page=2&x=1&y=9&width=1&height=1")
+            .flatMap(SourcePlace.init))
+        SourcePlaces.show(place)
+        // The same file, spelled with separate accents.
+        let url = URL(fileURLWithPath: "/tmp/Bäume.pdf".decomposedStringWithCanonicalMapping)
+        #expect(SourcePlaces.recent(for: url) == place)
+        #expect(SourcePlaces.recent(for: URL(fileURLWithPath: "/tmp/anderes.pdf")) == nil)
+        #expect(SourcePlaces.recent(for: url, now: .now + 60) == nil)
+    }
+
+    @Test func scriptsForEditors() {
+        let call = "#!/bin/bash\n\"\(EditorSetup.script)\" "
+        #expect(EditorSetup.text(for: .bbEdit) == call + "\"$BB_DOC_SELSTART_LINE\" \"$BB_DOC_PATH\"\n")
+        // Without the last line, TextMate would delete selected text.
+        #expect(EditorSetup.text(for: .textMate)
+                == call + "\"${TM_SELECTION%%[^0-9]*}\" \"$TM_FILEPATH\"\nexit 200\n")
+    }
+
+    @Test func theScriptForEditorsIsInTheApp() {
+        #expect(FileManager.default.isExecutableFile(atPath: EditorSetup.script))
+    }
 }

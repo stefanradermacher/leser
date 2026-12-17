@@ -2670,6 +2670,126 @@
           }
         }
       }
+    },
+    "Vom Editor zum PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the Editor to the PDF"
+          }
+        }
+      }
+    },
+    "Programm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Program"
+          }
+        }
+      }
+    },
+    "Argumente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arguments"
+          }
+        }
+      }
+    },
+    "Einstellungen für LaTeX Workshop": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings for LaTeX Workshop"
+          }
+        }
+      }
+    },
+    "Füge die Einstellungen in die Datei „settings.json“ von Visual Studio Code ein. Die Erweiterung LaTeX Workshop zeigt die Zeile dann mit ⌥⌘J in Leser.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste the settings into the “settings.json” file of Visual Studio Code. The LaTeX Workshop extension then shows the line in Leser with ⌥⌘J."
+          }
+        }
+      }
+    },
+    "Kopieren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
+    "ZEILE TEX-DATEI": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LINE TEX-FILE"
+          }
+        }
+      }
+    },
+    "Skript für %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Script for %@"
+          }
+        }
+      }
+    },
+    "Lege in PhpStorm unter „Tools → External Tools“ ein Werkzeug mit diesen Angaben an und gib ihm unter „Keymap“ ein Tastenkürzel.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In PhpStorm, create a tool with these values under “Tools → External Tools” and give it a shortcut under “Keymap”."
+          }
+        }
+      }
+    },
+    "Sichere das Skript als „In Leser zeigen.sh“ in dem Ordner, den BBEdit im Skriptmenü mit „Open Scripts Folder“ öffnet. Es steht danach in diesem Menü.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save the script as “Display in Leser.sh” in the folder that BBEdit opens with “Open Scripts Folder” in its script menu. It then appears in this menu."
+          }
+        }
+      }
+    },
+    "Richte in deinem Editor einen Befehl ein, der dieses Programm mit Zeile und Quelldatei aufruft. Das PDF dazu findet Leser selbst. Anleitungen für „displayline“ aus Skim gelten genauso.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up a command in your editor that calls this program with the line and the source file. Leser finds the PDF by itself. Instructions for “displayline” from Skim apply as well."
+          }
+        }
+      }
+    },
+    "Wähle in TextMate unter „Bundles → Edit Bundles …“ ein Bundle aus und lege darin mit ⌘N einen Befehl („Command“) an. Füge das Skript ein und gib dem Befehl unter „Key Equivalent“ ein Tastenkürzel.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In TextMate, select a bundle under “Bundles → Edit Bundles…” and create a command in it with ⌘N. Paste the script and give the command a shortcut under “Key Equivalent”."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

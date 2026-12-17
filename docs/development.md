@@ -194,6 +194,7 @@ Die Einstellungen (**Leser → Einstellungen …**, ⌘,) sind in vier Tabs gete
 **LaTeX**
 
 - **Quelltext öffnen in:** der Editor für den Sprung vom PDF in den Quelltext (⇧⌘-Klick oder „Quelltext anzeigen“ im Kontextmenü); Standard ist der erste installierte aus der Liste. „Anderer Editor“ nimmt eine eigene Adresse mit `{datei}` und `{zeile}` (auch `{file}` und `{line}`).
+- **Vom Editor zum PDF:** Programm und Argumente für den gewählten Editor zum Kopieren, bei Visual Studio Code die Zeilen für LaTeX Workshop.
 - **Ordner mit Zugriff:** die Ordner, in denen Leser SyncTeX-Dateien lesen darf. Die Sandbox zeigt Leser, dass neben dem PDF eine `.synctex.gz` liegt, erlaubt das Lesen aber erst nach der Wahl des Ordners.
 
 ### Nachfrage nach der Standard-App
@@ -225,6 +226,7 @@ Die Änderung selbst bestätigt macOS mit einer eigenen Rückfrage. Lässt macOS
 - `PageTone.swift`: Sepia-Ton der Seiten, als Fläche über den Seiten
 - `ReaderTools.swift`: Werkzeuge, eigene Textauswahl nach Zeichen, rechteckige Auswahl, Verschieben
 - `PageImages.swift`: findet die Bilder einer Seite und liest sie mit Transparenz aus, für „Bild kopieren“ und „Bild sichern unter …“
+- `SourcePlace.swift`: Sprung vom Editor ins PDF, kurze Hervorhebung der Stelle, Abschnitt „Vom Editor zum PDF“ der Einstellungen. Das Skript `Resources/displayline` nimmt dieselben Argumente wie das aus Skim; ohne PDF sucht es das zuletzt übersetzte, dessen SyncTeX-Datei die Quelldatei nennt (ihr Ordner, bis zu vier darüber, jeweils mit Unterordnern). Es läuft im Editor, also außerhalb der Sandbox, fragt `synctex` nach der Stelle, öffnet das PDF und schickt Leser dann eine Adresse `leser://show?file=…&page=…&x=…&y=…&width=…&height=…`. Die Adresse öffnet nie eine Datei, sie bewegt nur ein offenes oder gerade öffnendes Dokument; zehn Sekunden lang gilt sie auch für eine neu geladene Fassung. Geprüft mit PhpStorm, VS Code, BBEdit 16 und TextMate 2; BBEdit meldet sich auch für `txmt://` an, deshalb spricht Leser jeden Editor über seine Bundle-ID an.
 - `AboutView.swift`: Über-Fenster; Links (Quellcode, weitere Projekte) stehen gesammelt in `AppLinks`
 - `TipJar.swift`: Trinkgelder mit StoreKit 2
 - `DefaultAppOffer.swift`: Nachfrage und Einstellung zur Standard-App für PDFs

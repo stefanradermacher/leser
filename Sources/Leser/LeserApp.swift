@@ -23,6 +23,7 @@ struct LeserApp: App {
         PrintOptions.registerDefaults()
         TipJar.shared.startListening()
         MenuCleaner.install()
+        SourcePlaces.install()
     }
 
     var body: some Scene {

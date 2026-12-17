@@ -154,6 +154,8 @@ final class ViewerModel {
     /// Page shown first instead of the remembered reading position, for a document opened
     /// from a reference into it.
     @ObservationIgnored private var openingPage: Int?
+    /// Place an editor has just asked for, shown once the document has its layout.
+    @ObservationIgnored private var openingPlace: SourcePlace?
     /// State to restore after reloading the document.
     @ObservationIgnored private let restoring: ViewSnapshot?
     /// The second view of a split window, stored with the reading position of the main view.
@@ -184,6 +186,7 @@ final class ViewerModel {
         self.startPage = startPage
         self.restoring = restoring
         openingPage = DocumentTabs.takePendingPage(for: fileURL)
+        openingPlace = SourcePlaces.recent(for: fileURL)
         if let restoring {
             pageLayout = restoring.layout
             fitMode = restoring.fitMode
@@ -410,6 +413,22 @@ final class ViewerModel {
         } else if let first = document.page(at: startPage) ?? document.page(at: 0) {
             pdfView.go(to: first)
         }
+        if let openingPlace {
+            self.openingPlace = nil
+            // PDFKit finishes laying out the pages first.
+            DispatchQueue.main.async { [weak self] in self?.show(openingPlace) }
+        }
+    }
+
+    /// Goes to a place an editor asks for and marks it for a moment.
+    func show(_ place: SourcePlace) {
+        guard didInitialLayout else {
+            openingPlace = place
+            return
+        }
+        // Not there in an old version of the document: the new one is about to be loaded.
+        guard let page = document.page(at: place.page) else { return }
+        pdfView.show(place.rect(on: page), on: page)
     }
 
     func snapshot() -> ViewSnapshot {
@@ -886,6 +905,8 @@ final class ReaderPDFView: PDFView {
         didSet { updateAreaOverlay() }
     }
     private lazy var areaOverlay = AreaSelectionOverlay()
+    /// A place marked for a moment, after an editor has asked for it.
+    private var marked: (page: PDFPage, rect: CGRect, view: PlaceHighlight)?
     private var observesLayout = false
 
     /// The space bar while it is held down: dragging then moves the page, as in many programs.
@@ -989,6 +1010,41 @@ final class ReaderPDFView: PDFView {
         areaOverlay.needsDisplay = true
     }
 
+    /// Brings a place into view, a third of the way down, and marks it for a moment. The view
+    /// stays where it is if the place can be seen already.
+    func show(_ rect: CGRect, on page: PDFPage) {
+        let inView = convert(rect, from: page)
+        if !visiblePages.contains(page) || !bounds.insetBy(dx: 0, dy: bounds.height * 0.08).contains(inView) {
+            let above = bounds.height / 3 / max(scaleFactor, 0.01)
+            let top = min(rect.maxY + above, page.bounds(for: displayBox).maxY)
+            let left = inView.minX >= bounds.minX && inView.maxX <= bounds.maxX || inView.width > bounds.width
+                ? currentDestination?.point.x ?? 0 : max(rect.minX - 20, 0)
+            go(to: PDFDestination(page: page, at: CGPoint(x: left, y: top)))
+        }
+        marked?.view.removeFromSuperview()
+        let view = PlaceHighlight()
+        marked = (page, rect, view)
+        observeLayout()
+        updateMark()
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1.5))
+            await NSAnimationContext.runAnimationGroup { context in
+                context.duration = 0.5
+                view.animator().alphaValue = 0
+            }
+            view.removeFromSuperview()
+            if self?.marked?.view === view { self?.marked = nil }
+        }
+    }
+
+    private func updateMark() {
+        guard let marked, let documentView else { return }
+        let rect = documentView.convert(convert(marked.rect, from: marked.page), from: self)
+        if marked.view.superview !== documentView { documentView.addSubview(marked.view) }
+        marked.view.frame = rect.insetBy(dx: -3, dy: -2)
+        marked.view.needsDisplay = true
+    }
+
     /// Follows PDFKit laying out the pages anew, for what lies over them.
     private func observeLayout() {
         guard !observesLayout, let documentView else { return }
@@ -1006,6 +1062,7 @@ final class ReaderPDFView: PDFView {
         // After PDFKit has laid out the pages anew.
         DispatchQueue.main.async { [weak self] in
             self?.updateAreaOverlay()
+            self?.updateMark()
             self?.sepiaOverlay?.updateMask()
         }
     }

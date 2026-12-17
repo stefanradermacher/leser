@@ -70,12 +70,13 @@ final class SourceJump {
             return
         }
         let editor = SourceEditor.current
-        guard let url = editor.url(path: path, line: source.line), editor.isInstalled else {
+        guard let url = editor.url(path: path, line: source.line), let application = editor.application else {
             alert(String(localized: "Kein Editor für den Quelltext gefunden."),
                   String(localized: "Wähle in den Einstellungen unter „LaTeX“, welcher Editor den Quelltext öffnen soll."), in: window)
             return
         }
-        NSWorkspace.shared.open(url, configuration: NSWorkspace.OpenConfiguration()) { _, error in
+        NSWorkspace.shared.open([url], withApplicationAt: application,
+                                configuration: NSWorkspace.OpenConfiguration()) { _, error in
             guard let error else { return }
             Task { @MainActor in NSApp.presentError(error) }
         }
@@ -256,10 +257,26 @@ enum SourceEditor: String, CaseIterable, Identifiable {
         return url
     }
 
-    var isInstalled: Bool {
-        guard let url = url(path: "/", line: 1) else { return false }
-        return NSWorkspace.shared.urlForApplication(toOpen: url) != nil
+    private var bundleIdentifier: String? {
+        switch self {
+        case .visualStudioCode: "com.microsoft.VSCode"
+        case .phpStorm: "com.jetbrains.PhpStorm"
+        case .textMate: "com.macromates.TextMate"
+        case .bbEdit: "com.barebones.bbedit"
+        case .custom: nil
+        }
     }
+
+    /// Where the editor is. Not simply the program that opens its addresses: BBEdit, for one,
+    /// takes those of TextMate as well.
+    var application: URL? {
+        if let bundleIdentifier {
+            return NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleIdentifier)
+        }
+        return url(path: "/", line: 1).flatMap { NSWorkspace.shared.urlForApplication(toOpen: $0) }
+    }
+
+    var isInstalled: Bool { application != nil }
 
     /// The editor chosen in the settings; until then the first one that is installed.
     static var current: SourceEditor {
@@ -307,6 +324,7 @@ struct SourceSettings: View {
                     ? "Die Adresse, mit der dein Editor eine Datei öffnet. Leser setzt für {datei} den Pfad der Datei ein und für {zeile} die Zeile."
                     : "Ein Klick mit ⇧⌘ in ein PDF, das mit LaTeX entstanden ist, öffnet die Stelle im Quelltext. Das Dokument muss dafür mit der Option „-synctex=1“ übersetzt sein.")
             }
+            EditorSetup(editor: SourceEditor(rawValue: editor) ?? .suggested)
             Section("Ordner mit Zugriff") {
                 if jump.folders.isEmpty {
                     Text("Noch keine Ordner")

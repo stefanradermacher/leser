@@ -105,11 +105,13 @@ Nennt ein Text eine Seite in einem anderen Dokument, etwa „(Atlas der Sterne, 
 
 Ob das andere Dokument in einem neuen Tab oder in der zweiten Ansicht aufgeht, legst du in den Einstellungen unter „Verweise“ fest. Dort stehen auch alle zugeordneten Dokumente; du kannst sie im Finder zeigen, einer anderen Datei zuordnen oder die Zuordnung entfernen.
 
-## Vom PDF zum LaTeX-Quelltext
+## Zwischen PDF und LaTeX-Quelltext
 
 Wer mit LaTeX schreibt, kommt mit einem Klick mit ⇧⌘ von einer Stelle im PDF zur passenden Zeile im Quelltext, auch über „Quelltext anzeigen“ im Kontextmenü. Dafür muss das Dokument mit der Option „-synctex=1“ übersetzt sein; dann liegt neben dem PDF eine Datei mit der Endung „synctex.gz“.
 
 Beim ersten Mal bittet Leser um Zugriff auf den Ordner des Projekts. Wählst du gleich den Ordner, in dem alle deine Projekte liegen, fragt es nicht wieder. Welcher Editor den Quelltext öffnet, legst du in den Einstellungen unter „LaTeX“ fest. Steht deiner nicht in der Liste, wähle „Anderer Editor“ und gib die Adresse an, mit der er Dateien öffnet. Visual Studio Code fragt beim ersten Sprung nach, ob Leser die Datei öffnen darf; mit dem Haken im Dialog bleibt es bei dieser einen Frage.
+
+Der umgekehrte Weg geht auch: Dein Editor zeigt die Zeile, in der du gerade schreibst, in Leser, und Leser hebt sie kurz hervor. Das richtest du einmal im Editor ein. Was dort einzutragen ist, steht zum Kopieren in den Einstellungen unter „LaTeX“, passend zum gewählten Editor. Das passende PDF findet Leser selbst, auch von einem Kapitel in einer eigenen Datei aus. Dafür muss TeX Live oder MacTeX installiert sein. Anleitungen für das Skript „displayline“ aus Skim gelten genauso, nur mit dem Pfad aus den Einstellungen von Leser.
 
 # Suchen
 

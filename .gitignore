@@ -12,3 +12,6 @@ xcuserdata/
 
 # Lokale Signierung
 Config/Local.xcconfig
+
+# Projektordner von JetBrains-Editoren
+.idea/
