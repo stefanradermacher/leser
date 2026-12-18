@@ -4,6 +4,8 @@ Vorbereitete Texte und Angaben für den Eintrag in App Store Connect. Zeichenzah
 
 **Stand 15.12.2026:** Schlüsselwörter, Beschreibungseinleitungen und Screenshot-Reihenfolge sind für das nächste Update überarbeitet und noch nicht in App Store Connect eingetragen.
 
+**Stand 18.12.2026:** Beschreibung und „Neue Funktionen“ sind für Version 1.2 ergänzt, nach den Regeln aus der ASO-Strategie: Einleitung, Trinkgeld-Absatz und Schlüsselwörter bleiben, die neuen Funktionen stehen sachlich in der Funktionsliste, und für LaTeX steht nichts, was nach Bearbeiten in Leser klingt. Für die Zeit nach der Freigabe gibt es einen Werbetext zu 1.2.
+
 ## Grunddaten
 
 | Feld | Wert |
@@ -27,6 +29,10 @@ Für Englisch (USA) ist „Leser“ in App Store Connect bereits reserviert. Bei
 
 Leser zeigt PDFs, schnell und ohne Ballast: Gliederung, Lesezeichen, Suche, geteilte Ansicht. Kostenlos, werbefrei, ohne Datensammlung. Gemacht zum Lesen.
 
+Zu Version 1.2, erst nach der Freigabe eintragen (der Werbetext lässt sich ohne neue Version ändern; danach wieder den allgemeinen nehmen):
+
+Neu in 1.2: SyncTeX für LaTeX, gedruckte Seitenzahlen und Linkvorschauen zum Anheften. Kostenlos und Open Source, ohne Werbung und ohne Abo.
+
 ## Beschreibung (4000)
 
 Leser ist ein kostenloser, quelloffener PDF-Betrachter für macOS, der auf das Lesen und Navigieren in umfangreichen Dokumenten ausgelegt ist. Behalte zwei Seiten oder Dokumente gleichzeitig im Blick, folge Verweisen, ohne deine Lesestelle zu verlieren, und setze das Lesen dort fort, wo du aufgehört hast. Ideal für Handbücher, wissenschaftliche Texte, technische Dokumentationen und Nachschlagewerke.
@@ -36,9 +42,10 @@ Alle Funktionen sind kostenlos verfügbar. Keine Abonnements, keine Werbung, kei
 Lesen und navigieren
 • Gliederung und Seitenminiaturen in der Seitenleiste, beides mit einem Klick umschaltbar
 • Lesezeichen für Stellen, zu denen du zurückkehren willst
-• Vorschau beim Zeigen auf einen Link; auch Seitenangaben wie „siehe Seite 12“ werden zu Links
+• Vorschau beim Zeigen auf einen Link, auf Wunsch angeheftet in einem kleinen Fenster; auch Seitenangaben wie „siehe Seite 12“ werden zu Links
 • Verweise auf andere Dokumente öffnen das Dokument an der genannten Seite
 • Blättern mit den Pfeiltasten, Sprung zu einer Seitenzahl wie im Buch, zurück und vorwärts nach einem Sprung, auch mit den Seitentasten der Maus
+• Seitenzahlen wie gedruckt, auch wenn ein Umschlag oder Vorwort vor Seite 1 steht
 • Fortlaufend, Einzelseite, Doppelseite oder Doppelseite mit einzelner erster Seite
 • Zoomstufen sowie Anpassen an Seitenbreite, Seitenhöhe oder ganze Seite
 
@@ -50,10 +57,12 @@ Zwei Stellen gleichzeitig
 • Geteilte Ansicht nebeneinander oder untereinander
 • Beide Hälften mit eigener Position, eigenem Zoom und eigener Anzeige
 • In der zweiten Hälfte lässt sich auch ein anderes Dokument öffnen
+• Links und Seitenangaben per Rechtsklick in der anderen Hälfte öffnen
 
 Angenehm im Alltag
-• Merkt sich die zuletzt gelesene Stelle und die Fenstergröße
+• Merkt sich die zuletzt gelesene Stelle und die Fenstergröße; Lesezeichen und Lesestelle überstehen auch neu erzeugte PDFs
 • Lädt ein Dokument automatisch neu, wenn ein anderes Programm die Datei ändert, etwa beim Export oder bei LaTeX
+• Für LaTeX: mit SyncTeX vom PDF zur Zeile in deinem Editor und aus dem Editor zurück ins PDF
 • Kopierter Text kommt in Absätzen an, mit Fett und Kursiv
 • Bilder aus dem Dokument kopieren oder sichern, in voller Auflösung und mit durchsichtigem Hintergrund
 • Einen Bereich der Seite als Bild kopieren, große Seiten mit der Hand verschieben
@@ -75,16 +84,24 @@ Reader,Viewer,Dokument,Gliederung,Lesezeichen,Suche,Seitennavigation,Referenzen,
 
 ## Neue Funktionen (4000)
 
-Für Version 1.1.2. Ausführlich steht alles in `CHANGELOG.md` und `CHANGELOG.en.md`.
+Für Version 1.2. Ausführlich steht alles in `CHANGELOG.md` und `CHANGELOG.en.md`.
 
-Verbessert in Version 1.1.2
+Neu in Version 1.2
 
-• Eigene Akzentfarbe: Mit der Akzentfarbe „Mehrfarbig“ in den Systemeinstellungen erscheinen Knöpfe, Schalter und Auswahl im Rot von Leser
+• Vom PDF zum LaTeX-Quelltext und zurück: Ein ⇧⌘-Klick öffnet die Stelle in deinem Editor, und dein Editor zeigt die Zeile in Leser (SyncTeX). Mit Bleistift, Visual Studio Code, IntelliJ IDEA, PyCharm, PhpStorm, TextMate, BBEdit und anderen
+• Gedruckte Seitenzahlen: Steht ein Umschlag oder Vorwort vor Seite 1, richtet sich Leser nach den Zahlen auf den Seiten, auch nach römischen
+• Vorschau anheften: Die Vorschau eines Links bleibt in einem kleinen Fenster offen, etwa für eine Abbildung, auf die der Text immer wieder verweist
+• Links und Seitenangaben per Rechtsklick in der geteilten Ansicht öffnen
+
+Verbessert
+
+• Lesezeichen und Lesestelle überstehen neu erzeugte PDFs, etwa aus LaTeX
+• Unter macOS 15 erklären die Einstellungen, wie du Leser im Finder zur Standard-App machst
 
 Behoben
 
-• Im Sepia-Modus ist die Schrift wieder gestochen scharf; der warme Farbton bleibt
-• Lässt macOS nicht zu, dass Leser die Standard-App für PDFs wird, nennt Leser jetzt den Grund und den Weg über den Finder
+• In der geteilten Ansicht mit demselben Dokument gehörte das Kontextmenü immer zur zweiten Hälfte
+• Ein Verweis in ein schon geöffnetes Dokument sprang manchmal nicht zur genannten Seite
 
 ## Englische Texte
 
@@ -98,18 +115,23 @@ Für die Sprachen „Englisch (USA)“ und „Englisch (UK)“ in App Store Conn
 
 Leser shows PDFs, fast and without clutter: outline, bookmarks, search, split view. Free, ad-free, no data collection. Made for reading.
 
+For version 1.2, only after its release:
+
+New in 1.2: SyncTeX for LaTeX, printed page numbers, and link previews you can pin. Free and open source, with no ads and no subscriptions.
+
 **Beschreibung (4000):**
 
-Leser is a free, open-source PDF reader for Mac, designed for reading and navigating complex documents. Keep two pages or documents in view, follow references without losing your place, and return to exactly where you left off. Ideal for manuals, academic papers, technical documentation and reference books.
+Leser is a free, open-source PDF reader for Mac, designed for reading and navigating complex documents. Keep two pages or documents in view, follow references without losing your place, and return to exactly where you left off. Ideal for manuals, academic papers, technical documentation, and reference books.
 
 All features are available for free. No subscriptions, no ads, no locked features. Optional in-app purchases are simply voluntary tips to support development.
 
 Reading and navigating
 • Outline and page thumbnails in the sidebar, switched with a single click
 • Bookmarks for places you want to come back to
-• Preview when pointing at a link; page references such as “see page 12” become links too
+• Preview when pointing at a link, pinned in a small window if you like; page references such as “see page 12” become links too
 • References to other documents open the document at the page given
 • Turn pages with the arrow keys, jump to a page number as printed in the book, go back and forward after a jump, also with the side buttons of a mouse
+• Page numbers as printed, even with a cover or a preface before page 1
 • Continuous, single page, two pages, or two pages with the first page alone
 • Zoom in steps or fit to page width, page height or the whole page
 
@@ -119,12 +141,14 @@ Searching
 
 Two places at once
 • Split view side by side or stacked
-• Each half keeps its own position, zoom and page layout
+• Each half keeps its own position, zoom, and page layout
 • The second half can also show a different document
+• Open links and page references in the other half with a right-click
 
 Pleasant every day
-• Remembers the place you last read and the window size
+• Remembers the place you last read and the window size; bookmarks and reading position survive a PDF made anew
 • Reloads a document by itself when another program changes the file, after an export or when a LaTeX document is typeset
+• For LaTeX: with SyncTeX from the PDF to the line in your editor, and from the editor back to the PDF
 • Copied text arrives in paragraphs, with bold and italic
 • Copy or save pictures from the document, in full resolution and with their transparent background
 • Copy an area of the page as a picture, move large pages by hand
@@ -144,14 +168,22 @@ viewer,document,outline,bookmarks,search,split view,reference,latex,research,man
 
 **Neue Funktionen (4000):**
 
-Improved in version 1.1.2
+New in version 1.2
 
-• An accent colour of its own: with the accent colour “Multicolour” in System Settings, buttons, switches, and selections appear in Leser's red
+• From the PDF to the LaTeX source and back: a ⇧⌘-click opens the place in your editor, and your editor displays the line in Leser (SyncTeX). With Bleistift, Visual Studio Code, IntelliJ IDEA, PyCharm, PhpStorm, TextMate, BBEdit, and others
+• Printed page numbers: when a cover or a preface comes before page 1, Leser goes by the numbers on the pages, Roman ones included
+• Pin the preview: the preview of a link stays open in a small window, for a figure the text keeps coming back to, for instance
+• Open links and page references in split view with a right-click
+
+Improved
+
+• Bookmarks and reading position survive a PDF made anew, by LaTeX for instance
+• On macOS 15, the settings explain how to make Leser the default app in the Finder
 
 Fixed
 
-• In sepia, text is sharp again; the warm tone stays
-• If macOS does not let Leser become the default app for PDFs, Leser now gives the reason and the way through the Finder
+• In split view with the same document in both halves, the context menu always belonged to the second half
+• A reference into a document that was already open sometimes did not go to the page it named
 
 ## In-App-Käufe
 
@@ -187,11 +219,11 @@ Für Verweise auf andere Dokumente merkt sich Leser eine Datei, die der Nutzer d
 
 Seit Version 1.1.1 hat Leser `com.apple.security.files.user-selected.read-write` statt `read-only`. Gebraucht wird das nur für „Bild sichern unter …“ im Kontextmenü eines Bildes: Leser schreibt die Bilddatei dorthin, wo der Nutzer es im Sichern-Dialog angibt. Dokumente verändert Leser weiterhin nie.
 
-Zum Testen eignet sich jedes beliebige PDF; im Quellcode liegt `docs/Leser-Handbuch.pdf` mit Gliederung und dreizehn Seiten. Es ist zugleich das Dokument, das in den Screenshots zu sehen ist.
+Zum Testen eignet sich jedes beliebige PDF; im Quellcode liegt `docs/Leser-Handbuch.pdf` mit Gliederung und vierzehn Seiten. Es ist zugleich das Dokument, das in den Screenshots zu sehen ist.
 
 **English** (für das Feld „Notizen“ unter „Informationen zur App-Prüfung“; die Prüfer arbeiten meist mit englischer Oberfläche):
 
-Leser is a pure PDF viewer and never modifies documents. There is no sign-in, no account and no demo credentials.
+Leser is a pure PDF viewer and never modifies documents. There is no sign-in, no account, and no demo credentials.
 
 The three in-app purchases are voluntary tips for further development. They do not unlock any features; everything is available without a purchase. They can be found under “Leser → About Leser” and “Help → Support Leser…”.
 
@@ -201,7 +233,7 @@ For references to other documents, Leser remembers a file that the user has chos
 
 Since version 1.1.1, Leser has `com.apple.security.files.user-selected.read-write` instead of `read-only`. It is needed only for “Save Image As…” in the context menu of a picture: Leser writes the image file where the user chooses in the save dialog. Leser still never modifies documents.
 
-Any PDF is suitable for testing; the source code contains `docs/Leser-Manual.pdf`, which has an outline and twelve pages. It is also the document shown in the English screenshots.
+Any PDF is suitable for testing; the source code contains `docs/Leser-Manual.pdf`, which has an outline and thirteen pages. It is also the document shown in the English screenshots.
 
 ## Screenshots
 

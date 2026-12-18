@@ -2,7 +2,7 @@
 
 What changed in Leser from version to version. Deutsche Fassung: [CHANGELOG.md](CHANGELOG.md).
 
-## Unreleased
+## 1.2 – not released yet
 
 ### New
 

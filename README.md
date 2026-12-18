@@ -20,7 +20,7 @@
 
 ## Overview
 
-Leser is designed for reading and navigating longer documents: manuals, academic papers, technical documentation and reference books. Keep two pages or documents in view, follow references without losing your place, and return to where you left off.
+Leser is designed for reading and navigating longer documents: manuals, academic papers, technical documentation, and reference books. Keep two pages or documents in view, follow references without losing your place, and return to where you left off.
 
 It is a viewer, not an editor, and never modifies your documents.
 
@@ -28,12 +28,13 @@ It is a viewer, not an editor, and never modifies your documents.
 
 ## Features
 
-- **Split view:** side by side or stacked, each half with its own position, zoom and page layout. The second half can show a different document.
-- **Link previews:** rest the pointer on a link to see where it leads without leaving the page. Page references such as “see page 12” become links too.
+- **Split view:** side by side or stacked, each half with its own position, zoom, and page layout. The second half can show a different document.
+- **Link previews:** rest the pointer on a link to see where it leads without leaving the page, and pin the preview to keep it open. Page references such as “see page 12” become links too.
+- **Printed page numbers:** when a PDF has a cover or a preface before page 1, Leser goes by the numbers printed on the pages, Roman ones included.
 - **References across documents:** follow a page reference into another PDF. Leser asks once which file belongs to the title.
-- **Outline, thumbnails and bookmarks:** bookmarks stay with the document, even if you rename or move the file.
+- **Outline, thumbnails, and bookmarks:** bookmarks stay with the document, even if you rename or move the file, or make it anew with LaTeX.
 - **Full-text search:** every match in a sidebar, with a snippet and the page number.
-- **Automatic reload:** shows the new version when another program changes the file, for example when a LaTeX document is typeset.
+- **Automatic reload and SyncTeX:** shows the new version when another program changes the file, for example when a LaTeX document is typeset, and jumps between PDF and LaTeX source in both directions.
 - **Clean copying:** text arrives in paragraphs with bold and italic; pictures can be copied or saved in full resolution.
 - **Comfortable reading:** resumes where you stopped, with an optional sepia tone.
 
@@ -73,7 +74,7 @@ The official prebuilt app is distributed only through the Mac App Store.
 
 ## License and Trademarks
 
-The source code is licensed under the [Apache License 2.0](LICENSE). The name “Leser”, the app and document icons, the monograms and the script that draws the icons are not part of the licensed work; see [TRADEMARKS.md](TRADEMARKS.md) and [NOTICE](NOTICE).
+The source code is licensed under the [Apache License 2.0](LICENSE). The name “Leser”, the app and document icons, the monograms, and the script that draws the icons are not part of the licensed work; see [TRADEMARKS.md](TRADEMARKS.md) and [NOTICE](NOTICE).
 
 ---
 

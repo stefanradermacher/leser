@@ -27,11 +27,12 @@ Leser ist ein Betrachter, kein Editor, und verändert deine Dokumente nie.
 ## Funktionen
 
 - **Geteilte Ansicht:** nebeneinander oder untereinander, jede Hälfte mit eigener Position, eigenem Zoom und eigener Anzeige. Die zweite Hälfte kann ein anderes Dokument zeigen.
-- **Linkvorschau:** Ruht der Mauszeiger auf einem Link, siehst du das Ziel, ohne die Seite zu verlassen. Auch Seitenangaben wie „siehe Seite 12“ werden zu Links.
+- **Linkvorschau:** Ruht der Mauszeiger auf einem Link, siehst du das Ziel, ohne die Seite zu verlassen, und kannst die Vorschau anheften. Auch Seitenangaben wie „siehe Seite 12“ werden zu Links.
+- **Gedruckte Seitenzahlen:** Hat ein PDF einen Umschlag oder ein Vorwort vor Seite 1, richtet sich Leser nach den Zahlen auf den Seiten, auch nach römischen.
 - **Verweise auf andere Dokumente:** Ein Seitenverweis führt in ein anderes PDF. Leser fragt einmal, welche Datei zu dem Titel gehört.
-- **Gliederung, Miniaturen und Lesezeichen:** Lesezeichen bleiben beim Dokument, auch wenn du die Datei umbenennst oder verschiebst.
+- **Gliederung, Miniaturen und Lesezeichen:** Lesezeichen bleiben beim Dokument, auch wenn du die Datei umbenennst, verschiebst oder mit LaTeX neu erzeugst.
 - **Volltextsuche:** alle Fundstellen in einer Seitenleiste, mit Textausschnitt und Seitenzahl.
-- **Automatisches Neuladen:** zeigt die neue Fassung, wenn ein anderes Programm die Datei ändert, etwa beim Setzen eines LaTeX-Dokuments.
+- **Automatisches Neuladen und SyncTeX:** zeigt die neue Fassung, wenn ein anderes Programm die Datei ändert, etwa beim Setzen eines LaTeX-Dokuments, und springt zwischen PDF und LaTeX-Quelltext hin und her.
 - **Sauber kopieren:** Text kommt in Absätzen an, mit Fett und Kursiv; Bilder lassen sich in voller Auflösung kopieren oder sichern.
 - **Angenehm lesen:** merkt sich die Lesestelle, auf Wunsch mit Sepia-Ton.
 

@@ -30,7 +30,7 @@ Die Versionsnummer (z. B. 1.0) steht im Projekt unter „Version“ (`MARKETING_
 
 **Vor jedem Upload in den App Store einmal `./scripts/bump-build.sh` ausführen und mitcommitten** — App Store Connect verlangt für jeden Upload eine höhere Nummer als für den vorigen. Die eingereichten Stände tragen Tags wie `v1.0-build26`.
 
-Das Archiv für den App Store baut `./scripts/archive.sh`: Es lässt erst die Tests laufen, legt das Archiv dort ab, wo der Organizer von Xcode es zeigt („Leser 1.1.2 (90)“), und prüft Version, Architekturen, Team und Berechtigungen. Hochgeladen wird im Organizer.
+Das Archiv für den App Store baut `./scripts/archive.sh`: Es lässt erst die Tests laufen, legt das Archiv dort ab, wo der Organizer von Xcode es zeigt („Leser 1.2 (105)“), und prüft Version, Architekturen, Team und Berechtigungen. Hochgeladen wird im Organizer.
 
 Gebaute Kopien von Leser (aus `build.sh`, `test.sh` und dem Archiv) meldet das jeweilige Skript bei macOS wieder ab. Sonst stünden sie neben der installierten App in „Öffnen mit“ und könnten PDFs übernehmen.
 
@@ -40,7 +40,7 @@ Das App-Icon und das Dokumentsymbol werden von `scripts/make_icon.swift` gezeich
 
 Das TeX-Logo am Reiter „LaTeX“ der Einstellungen (`TeX.imageset`) zeichnet `scripts/make_tex_icon.swift` aus Computer Modern, mit TeX Live. Bleistift verwendet dieselbe Datei.
 
-`scripts/make_manual.swift` zeichnet `docs/Leser-Handbuch.pdf`, ein dreizehnseitiges Handbuch mit Gliederung und vier Bildschirmfotos aus `docs/screenshots/`. Es erklärt die Bedienung, dient zugleich als Beispieldokument und ist in den Screenshots für den App Store zu sehen – die Bildschirmfotos im Handbuch zeigen also das Handbuch selbst. Die Texte stehen in `docs/handbuch/de.md` und `docs/handbuch/en.md`, das Format ist oben in den Dateien beschrieben. Nach Änderungen im Projektordner `swift scripts/make_manual.swift` ausführen; `swift scripts/make_manual.swift en` schreibt die englische Fassung nach `docs/Leser-Manual.pdf`. Beide Fassungen kopiert das Skript außerdem nach `Resources/`: Sie liegen im App-Bundle, und „Hilfe → Leser-Handbuch“ öffnet die zur App-Sprache passende direkt in Leser, offline und immer zur installierten Version passend.
+`scripts/make_manual.swift` zeichnet `docs/Leser-Handbuch.pdf`, ein Handbuch von dreizehn bis vierzehn Seiten mit Gliederung und vier Bildschirmfotos aus `docs/screenshots/`. Es erklärt die Bedienung, dient zugleich als Beispieldokument und ist in den Screenshots für den App Store zu sehen – die Bildschirmfotos im Handbuch zeigen also das Handbuch selbst. Die Texte stehen in `docs/handbuch/de.md` und `docs/handbuch/en.md`, das Format ist oben in den Dateien beschrieben. Nach Änderungen im Projektordner `swift scripts/make_manual.swift` ausführen; `swift scripts/make_manual.swift en` schreibt die englische Fassung nach `docs/Leser-Manual.pdf`. Beide Fassungen kopiert das Skript außerdem nach `Resources/`: Sie liegen im App-Bundle, und „Hilfe → Leser-Handbuch“ öffnet die zur App-Sprache passende direkt in Leser, offline und immer zur installierten Version passend.
 
 ### Projektstruktur
 

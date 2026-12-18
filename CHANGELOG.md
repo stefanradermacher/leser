@@ -2,7 +2,7 @@
 
 Was sich in Leser von Version zu Version geändert hat. English version: [CHANGELOG.en.md](CHANGELOG.en.md).
 
-## Unveröffentlicht
+## 1.2 – noch nicht veröffentlicht
 
 ### Neu
 
