@@ -4,7 +4,7 @@ Vorbereitete Texte und Angaben für den Eintrag in App Store Connect. Zeichenzah
 
 **Stand 15.12.2026:** Schlüsselwörter, Beschreibungseinleitungen und Screenshot-Reihenfolge sind für das nächste Update überarbeitet und noch nicht in App Store Connect eingetragen.
 
-**Stand 18.12.2026:** Beschreibung und „Neue Funktionen“ sind für Version 1.2 ergänzt, nach den Regeln aus der ASO-Strategie: Einleitung, Trinkgeld-Absatz und Schlüsselwörter bleiben, die neuen Funktionen stehen sachlich in der Funktionsliste, und für LaTeX steht nichts, was nach Bearbeiten in Leser klingt. Für die Zeit nach der Freigabe gibt es einen Werbetext zu 1.2.
+**Stand 18.12.2026:** Beschreibung und „Neue Funktionen“ sind für Version 1.2 ergänzt, nach den Regeln aus der ASO-Strategie: Einleitung, Trinkgeld-Absatz und Schlüsselwörter bleiben, die neuen Funktionen stehen sachlich in der Funktionsliste, und für LaTeX steht nichts, was nach Bearbeiten in Leser klingt. Dazu gibt es einen Werbetext zu 1.2, der mit der Version erscheint.
 
 ## Grunddaten
 
@@ -29,9 +29,9 @@ Für Englisch (USA) ist „Leser“ in App Store Connect bereits reserviert. Bei
 
 Leser zeigt PDFs, schnell und ohne Ballast: Gliederung, Lesezeichen, Suche, geteilte Ansicht. Kostenlos, werbefrei, ohne Datensammlung. Gemacht zum Lesen.
 
-Zu Version 1.2, erst nach der Freigabe eintragen (der Werbetext lässt sich ohne neue Version ändern; danach wieder den allgemeinen nehmen):
+Für Version 1.2 **statt** des allgemeinen Texts oben eintragen, nicht zusätzlich (beide zusammen sind zu lang). Er erscheint erst mit der Freigabe, bis dahin bleibt der bisherige sichtbar. Nach einigen Wochen wieder den allgemeinen nehmen; der Werbetext lässt sich ohne neue Version ändern.
 
-Neu in 1.2: SyncTeX für LaTeX, gedruckte Seitenzahlen und Linkvorschauen zum Anheften. Kostenlos und Open Source, ohne Werbung und ohne Abo.
+Neu in 1.2: mit SyncTeX vom PDF zum LaTeX-Quelltext in deinem Editor und zurück, Seitenzahlen wie im gedruckten Buch und Linkvorschauen, die als Fenster offen bleiben.
 
 ## Beschreibung (4000)
 
@@ -115,9 +115,9 @@ Für die Sprachen „Englisch (USA)“ und „Englisch (UK)“ in App Store Conn
 
 Leser shows PDFs, fast and without clutter: outline, bookmarks, search, split view. Free, ad-free, no data collection. Made for reading.
 
-For version 1.2, only after its release:
+For version 1.2, **instead of** the general text above, not in addition (it appears with the release; switch back to the general one after a few weeks):
 
-New in 1.2: SyncTeX for LaTeX, printed page numbers, and link previews you can pin. Free and open source, with no ads and no subscriptions.
+New in 1.2: SyncTeX takes you from the PDF to the LaTeX source in your editor and back, page numbers match the printed book, and link previews stay open in a window.
 
 **Beschreibung (4000):**
 
