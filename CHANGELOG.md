@@ -2,7 +2,7 @@
 
 Was sich in Leser von Version zu Version geändert hat. English version: [CHANGELOG.en.md](CHANGELOG.en.md).
 
-## 1.2 – noch nicht veröffentlicht
+## 1.2 – 18. Dezember 2026
 
 ### Neu
 
