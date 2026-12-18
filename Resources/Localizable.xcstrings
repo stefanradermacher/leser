@@ -2352,6 +2352,17 @@
         }
       }
     },
+    "Vorschau anheften": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin Preview"
+          }
+        }
+      }
+    },
     "Von dir festgelegt. Danach richten sich alle Seitenzahlen in diesem Dokument.": {
       "extractionState": "manual",
       "localizations": {

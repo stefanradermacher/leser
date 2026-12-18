@@ -12,6 +12,8 @@ What changed in Leser from version to version. Deutsche Fassung: [CHANGELOG.md](
 
 **Printed page numbers.** Many PDFs have a cover or a preface before page 1 but do not contain page labels. Leser now reads the numbers off the pages, Roman ones included: “Go to Page”, references such as “see page 12”, the outline, bookmarks, and search results go by them. If Leser does not recognise them, enter the number of the current page in the document information.
 
+**Pin the preview.** The preview of a link or page reference can be pinned with the pin in its corner or from the context menu. It then stays open in a small window above the document that can be moved and resized, and in which you can scroll and zoom. Handy for a figure the text keeps coming back to.
+
 **Open references in split view.** A right-click on a link or page reference now offers “Open in Split View”. The target appears in the other half of the window, and the text you are reading stays where it is.
 
 ### Improved
@@ -23,6 +25,7 @@ What changed in Leser from version to version. Deutsche Fassung: [CHANGELOG.md](
 ### Fixed
 
 - When both halves of the split view showed the same document, the context menu always belonged to the second one. After a right-click in the first half, “Add Bookmark …” then kept the wrong place.
+- A reference into a document that was already open sometimes did not go to the page it named.
 
 ## 1.1.2 – 26 October 2026
 

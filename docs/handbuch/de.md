@@ -95,6 +95,8 @@ Ein Doppelklick oder die Eingabetaste benennt ein Lesezeichen um, die Rückschri
 
 Ruht der Mauszeiger auf einem Link, zeigt Leser nach einem kurzen Moment, wohin er führt, ohne dass du die Seite verlässt. Ein Klick springt hin, „Zurück“ wieder zur Stelle davor. Mit einem Rechtsklick und „In geteilter Ansicht öffnen“ erscheint das Ziel in der anderen Hälfte des Fensters, und der Text bleibt stehen.
 
+Soll die Vorschau offen bleiben, etwa für eine Abbildung, auf die der Text immer wieder verweist, klicke auf die Stecknadel in ihrer Ecke oder wähle „Vorschau anheften“ im Kontextmenü des Links. Sie bleibt dann in einem kleinen Fenster über dem Dokument, das du verschieben und in der Größe ändern kannst, und darin lässt sich blättern und zoomen. Es schließt sich mit dem Dokument.
+
 ![Die Vorschau einer Seitenangabe, ohne die Seite zu verlassen](docs/screenshots/3-vorschau.png)
 
 ## Seitenangaben im Text

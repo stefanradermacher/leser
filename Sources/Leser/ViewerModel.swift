@@ -1050,7 +1050,7 @@ final class ReaderPDFView: PDFView {
 
     override func mouseExited(with event: NSEvent) {
         super.mouseExited(with: event)
-        linkPreview.close()
+        linkPreview.pointerLeft()
     }
 
     override func mouseDown(with event: NSEvent) {
@@ -1265,11 +1265,21 @@ final class ReaderPDFView: PDFView {
         let menu = super.menu(for: event) ?? NSMenu()
         let location = convert(event.locationInWindow, from: nil)
         linkPreview.close()
-        if let target = linkTarget(at: location), canOpenInSplit?(target) == true {
-            menu.insertItem(ActionMenuItem(String(localized: "In geteilter Ansicht öffnen")) { [weak self] in
-                self?.onOpenInSplit?(target)
-            }, at: 0)
-            if menu.items.count > 1 { menu.insertItem(.separator(), at: 1) }
+        if let target = linkTarget(at: location) {
+            var items: [NSMenuItem] = []
+            if canOpenInSplit?(target) == true {
+                items.append(ActionMenuItem(String(localized: "In geteilter Ansicht öffnen")) { [weak self] in
+                    self?.onOpenInSplit?(target)
+                })
+            }
+            if let place = linkPreview.place(of: target) {
+                let point = window?.convertPoint(toScreen: event.locationInWindow) ?? NSEvent.mouseLocation
+                items.append(ActionMenuItem(String(localized: "Vorschau anheften")) { [weak self] in
+                    self?.linkPreview.pin(place, near: point)
+                })
+            }
+            for (index, item) in items.enumerated() { menu.insertItem(item, at: index) }
+            if !items.isEmpty, menu.items.count > items.count { menu.insertItem(.separator(), at: items.count) }
         }
         addImageItems(to: menu, at: location)
         guard onAddBookmark != nil, let document,

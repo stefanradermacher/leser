@@ -12,6 +12,8 @@ Was sich in Leser von Version zu Version geändert hat. English version: [CHANGE
 
 **Gedruckte Seitenzahlen.** Viele PDFs haben einen Umschlag oder ein Vorwort vor Seite 1, geben aber keine Seitenbezeichnungen an. Leser liest die Zahlen jetzt von den Seiten ab, auch römische: „Gehe zu Seite“, Verweise wie „siehe Seite 12“, Gliederung, Lesezeichen und Suchergebnisse richten sich danach. Erkennt Leser sie nicht, trägst du in den Dokumentinformationen ein, welche Zahl auf der aktuellen Seite steht.
 
+**Vorschau anheften.** Die Vorschau eines Links oder einer Seitenangabe lässt sich mit der Stecknadel in ihrer Ecke oder über das Kontextmenü anheften. Sie bleibt dann in einem kleinen Fenster über dem Dokument offen, das sich verschieben und in der Größe ändern lässt; darin kannst du blättern und zoomen. Praktisch für eine Abbildung, auf die der Text immer wieder verweist.
+
 **Verweise in geteilter Ansicht öffnen.** Ein Rechtsklick auf einen Link oder eine Seitenangabe bietet jetzt „In geteilter Ansicht öffnen“. Das Ziel erscheint in der anderen Hälfte des Fensters, und der Text, in dem du gerade liest, bleibt stehen.
 
 ### Verbessert
@@ -23,6 +25,7 @@ Was sich in Leser von Version zu Version geändert hat. English version: [CHANGE
 ### Behoben
 
 - Zeigten beide Hälften der geteilten Ansicht dasselbe Dokument, gehörte das Kontextmenü immer zur zweiten. „Lesezeichen hinzufügen …“ merkte sich dann nach einem Rechtsklick in die erste Hälfte die falsche Stelle.
+- Ein Verweis in ein Dokument, das schon offen war, sprang manchmal nicht zur genannten Seite.
 
 ## 1.1.2 – 26. Oktober 2026
 

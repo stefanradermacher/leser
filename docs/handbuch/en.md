@@ -95,6 +95,8 @@ A double-click or the return key renames a bookmark, the delete key removes it. 
 
 When the pointer rests on a link, Leser shows after a moment where it leads, without leaving the page. A click jumps there, “Back” returns to where you were. With a right-click and “Open in Split View” the target appears in the other half of the window, and the text stays where it is.
 
+To keep the preview open, for a figure the text keeps coming back to, for instance, click the pin in its corner or choose “Pin Preview” from the link’s context menu. It then stays in a small window above the document that you can move and resize, and in which you can scroll and zoom. It closes with the document.
+
 ![The preview of a page reference, without leaving the page](docs/screenshots/en/3-preview.png)
 
 ## Page references in the text

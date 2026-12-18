@@ -121,7 +121,7 @@ Ein neu erzeugtes PDF bekommt meist eine neue Kennung. Leser merkt sich deshalb 
 
 ## Links und Verweise
 
-Ruht der Mauszeiger kurz auf einem Link ins selbe Dokument, zeigt ein kleines Fenster die Zielstelle, ohne dass man die Seite verlässt.
+Ruht der Mauszeiger kurz auf einem Link ins selbe Dokument, zeigt ein kleines Fenster die Zielstelle, ohne dass man die Seite verlässt. Der Weg vom Link zur Vorschau lässt sie offen; mit der Stecknadel oder „Vorschau anheften“ im Kontextmenü wird daraus ein schwebendes Fenster (`NSPanel`) mit eigener `ReaderPDFView`, das sich mit dem Dokumentfenster schließt.
 
 **Seitenangaben** im Text wie „siehe Seite 12“, „(Seite 7)“ oder „on page 359“ behandelt Leser wie Links, mit derselben Vorschau und einem Sprung bei Klick. Gezählt wird nach den Seitenbezeichnungen des PDFs; hat es keine, nach den gedruckten Zahlen (siehe „Seitenzahlen“). Sind auch die nicht erkannt, zählt die Position, aber nur, wenn die Zielseite die Zahl gedruckt trägt. Leser nimmt lieber eine Angabe nicht, als falsch zu springen: Steht ein fremder Titel davor oder danach, ist es kein Verweis ins eigene Dokument.
 
@@ -231,6 +231,7 @@ Die Änderung selbst bestätigt macOS mit einer eigenen Rückfrage. Lässt macOS
 - `DocumentKey.swift`: erkennt ein Dokument an seiner Kennung statt am Pfad, für Lesestelle und Lesezeichen
 - `DocumentSearch.swift`: hält die Suchen zweier Ansichten desselben Dokuments auseinander
 - `LinkPreview.swift`: Vorschau beim Zeigen auf Links und Verweise
+- `PinnedPreview.swift`: angeheftete Vorschau in einem eigenen Fenster
 - `PageReferences.swift`: findet Seitenangaben und Verweise auf andere Dokumente im Text
 - `OtherDocuments.swift`: Zuordnung von Titeln zu Dateien, Öffnen in Tab oder zweiter Ansicht, Links in andere Dateien, Einstellungen „Verweise“
 - `ParagraphText.swift`: fügt kopierte Zeilen wieder zu Absätzen zusammen
